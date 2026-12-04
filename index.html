@@ -62,8 +62,16 @@ section{padding:80px 0}
 .card p{color:var(--muted);font-size:15px}
 .carousel{display:flex;gap:18px;overflow-x:auto;padding:6px 18px 26px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .carousel::-webkit-scrollbar{display:none}
-.carousel img{flex:none;width:250px;aspect-ratio:9/16;border-radius:22px;scroll-snap-align:center;box-shadow:0 24px 50px -24px rgba(60,30,10,.55)}
-@media (min-width:1340px){.carousel{justify-content:center}}
+.carousel .ph{flex:none;width:290px;padding:10px;border-radius:50px;background:linear-gradient(145deg,#3a3a3d,#121214 45%,#2b2b2e);box-shadow:inset 0 0 0 2px #55555a,0 30px 50px -26px rgba(60,30,10,.65);scroll-snap-align:center}
+.carousel .scr{position:relative;aspect-ratio:9/19.5;border-radius:40px;overflow:hidden;background:#000;display:flex;flex-direction:column;padding-top:15%}
+.carousel .isl{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:33%;height:25px;border-radius:14px;background:#000;box-shadow:0 0 0 1px #1c1c1e;z-index:2}
+.carousel .sb{position:absolute;top:15px;left:28px;color:#fff;font-size:13px;font-weight:600;z-index:2}
+.carousel .scr::after{content:"";position:absolute;top:18px;right:24px;width:24px;height:11px;border:1.5px solid #fff;border-radius:3px;box-sizing:border-box;background:linear-gradient(90deg,#fff 70%,transparent 70%) content-box;padding:1.5px}
+.carousel .scr img{width:100%;aspect-ratio:9/16;display:block;border-radius:10px;object-fit:cover}
+.igbar{display:flex;align-items:center;gap:11px;padding:9px 11px 0}
+.igin{flex:1;border:1.5px solid rgba(255,255,255,.65);border-radius:999px;color:#fff;font-size:12.5px;padding:7px 14px;opacity:.9}
+.carousel .home{display:block;width:36%;height:5px;border-radius:3px;background:#fff;margin:auto auto 7px}
+.carousel .ph:first-child{margin-left:auto}.carousel .ph:last-child{margin-right:auto}
 .get{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 .list{list-style:none;display:grid;gap:14px;margin-bottom:30px}
 .list li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
@@ -130,7 +138,7 @@ footer{padding:34px 0 46px;text-align:center;color:#8a7d74;font-size:12.5px;bord
   .sticky-cta.show{transform:none}
   .sticky-cta .btn{width:100%;padding:17px}
 }
-@media (max-width:540px){.grid4,.cats{grid-template-columns:1fr}.carousel img{width:220px}.btn{padding:19px 30px}}
+@media (max-width:540px){.grid4,.cats{grid-template-columns:1fr}.carousel .ph{width:250px}.btn{padding:19px 30px}}
 </style>
 </head>
 <body>
@@ -184,12 +192,12 @@ footer{padding:34px 0 46px;text-align:center;color:#8a7d74;font-size:12.5px;bord
   <h2>Mira cómo pueden quedar tus historias</h2>
   <p class="sub">Olvídate de los textos sin gracia. Dale personalidad a cada publicación.</p>
   <div class="carousel">
-    <img src="assets/st/s1.jpg" alt="Historia con stickers de frases">
-    <img src="assets/st/s3.jpg" alt="Historia de café con stickers">
-    <img src="assets/st/s2.jpg" alt="Historia con stickers de belleza">
-    <img src="assets/st/s5.jpg" alt="Historia de mascota con stickers">
-    <img src="assets/st/s4.jpg" alt="Historia con stickers de negocio y fe">
-    <img src="assets/st/s6.jpg" alt="Historia con stickers de interacción">
+    <div class="ph"><div class="scr"><span class="isl"></span><span class="sb">9:41</span><img src="assets/st/s1.jpg" alt="Historia con stickers de frases" loading="lazy"><div class="igbar"><span class="igin">Enviar mensaje</span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1z"/></svg><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M21.5 3 10.2 13.8M21.5 3l-6.8 18-4.5-7.2L3 9.4z"/></svg></div><span class="home"></span></div></div>
+    <div class="ph"><div class="scr"><span class="isl"></span><span class="sb">9:41</span><img src="assets/st/s3.jpg" alt="Historia de café con stickers" loading="lazy"><div class="igbar"><span class="igin">Enviar mensaje</span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1z"/></svg><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M21.5 3 10.2 13.8M21.5 3l-6.8 18-4.5-7.2L3 9.4z"/></svg></div><span class="home"></span></div></div>
+    <div class="ph"><div class="scr"><span class="isl"></span><span class="sb">9:41</span><img src="assets/st/s2.jpg" alt="Historia con stickers de belleza" loading="lazy"><div class="igbar"><span class="igin">Enviar mensaje</span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1z"/></svg><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M21.5 3 10.2 13.8M21.5 3l-6.8 18-4.5-7.2L3 9.4z"/></svg></div><span class="home"></span></div></div>
+    <div class="ph"><div class="scr"><span class="isl"></span><span class="sb">9:41</span><img src="assets/st/s5.jpg" alt="Historia de mascota con stickers" loading="lazy"><div class="igbar"><span class="igin">Enviar mensaje</span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1z"/></svg><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M21.5 3 10.2 13.8M21.5 3l-6.8 18-4.5-7.2L3 9.4z"/></svg></div><span class="home"></span></div></div>
+    <div class="ph"><div class="scr"><span class="isl"></span><span class="sb">9:41</span><img src="assets/st/s4.jpg" alt="Historia con stickers de negocio y fe" loading="lazy"><div class="igbar"><span class="igin">Enviar mensaje</span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1z"/></svg><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M21.5 3 10.2 13.8M21.5 3l-6.8 18-4.5-7.2L3 9.4z"/></svg></div><span class="home"></span></div></div>
+    <div class="ph"><div class="scr"><span class="isl"></span><span class="sb">9:41</span><img src="assets/st/s6.jpg" alt="Historia con stickers de interacción" loading="lazy"><div class="igbar"><span class="igin">Enviar mensaje</span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1z"/></svg><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M21.5 3 10.2 13.8M21.5 3l-6.8 18-4.5-7.2L3 9.4z"/></svg></div><span class="home"></span></div></div>
   </div>
   <div style="text-align:center;margin-top:14px"><a class="btn" href="#planes">Quiero transformar mis historias</a></div>
 </section>
