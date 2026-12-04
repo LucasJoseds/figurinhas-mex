@@ -7,7 +7,7 @@
 <meta name="description" content="Más de 18,000 stickers para tus historias de Instagram. Copia, pega y publica en segundos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#1a1614;--bg2:#221c19;--card:#2a2320;--line:rgba(255,255,255,.08);--txt:#f4f2f8;--muted:#b8aca3;--grad:linear-gradient(90deg,#ff6a3d,#ffb547);--ok:#2ecc8f}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -29,14 +29,22 @@ section{padding:80px 0}
 .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;margin-bottom:22px}
 .hero h1{font-size:clamp(40px,5.6vw,66px);font-weight:800;margin-bottom:22px}
 .hero p.lead{font-size:19px;color:#d8cdc4;max-width:540px;margin-bottom:34px}
-.hero-art{position:relative;height:640px}
-.drive{position:absolute;left:0;top:10px;width:300px;background:#fff;color:#1f1f1f;border-radius:18px;padding:16px 0;box-shadow:0 30px 70px -30px rgba(0,0,0,.7);overflow:hidden;max-height:600px}
-.drive .row{display:flex;gap:16px;align-items:center;padding:11px 22px}
-.drive .row svg{flex:none}
-.drive b{display:block;font-weight:500;font-size:16px}
-.drive small{color:#6b6b72;font-size:12.5px}
-.drive::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(transparent,#fff)}
-.iphone{position:absolute;right:0;top:0;width:300px;padding:11px;border-radius:54px;background:linear-gradient(145deg,#cfd1d6,#8d9097 40%,#5d6066 60%,#b9bcc2);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 0 0 5px #1a1a1c,0 40px 80px -30px rgba(0,0,0,.85)}
+.hero-art{position:relative;height:660px}
+.iphone{position:absolute;left:50%;top:14px;width:290px;margin-left:-145px;padding:11px;border-radius:54px;background:linear-gradient(145deg,#cfd1d6,#8d9097 40%,#5d6066 60%,#b9bcc2);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 0 0 5px #1a1a1c,0 40px 80px -30px rgba(0,0,0,.85);transform:rotate(4deg);z-index:3}
+.story-card{position:absolute;width:210px;aspect-ratio:9/16;border-radius:20px;border:5px solid #fff;box-shadow:0 30px 60px -25px rgba(0,0,0,.8);z-index:1}
+.story-card.c1{left:2%;top:90px;transform:rotate(-11deg)}
+.story-card.c2{right:0;top:150px;transform:rotate(9deg)}
+.fl{position:absolute;z-index:4;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));animation:float 5s ease-in-out infinite}
+.fl.f1{width:190px;left:-2%;top:18px;--r:-8deg;animation-delay:-1s}
+.fl.f2{width:150px;right:-2%;top:40px;--r:7deg;animation-delay:-2.5s}
+.fl.f3{width:74px;right:14%;top:330px;--r:12deg;animation-delay:-.5s}
+.fl.f4{width:170px;left:-12%;bottom:60px;--r:-6deg;animation-delay:-3.5s}
+.fl.f5{width:60px;left:8%;top:220px;--r:0deg;animation-delay:-1.8s}
+.fl.f6{width:150px;right:2%;bottom:40px;--r:6deg;animation-delay:-4.2s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-10px) rotate(calc(var(--r) + 2deg))}}
+.hnote{position:absolute;z-index:5;left:-14%;top:300px;font-family:Caveat,cursive;font-size:34px;font-weight:700;line-height:1;color:#ffb547;transform:rotate(-8deg)}
+.hnote svg{display:block;margin:4px 0 0 40px}
+@media (prefers-reduced-motion:reduce){.fl{animation:none;transform:rotate(var(--r))}}
 .iphone .screen{position:relative;aspect-ratio:9/19.5;border-radius:44px;overflow:hidden;background:#000}
 .iphone video{width:100%;height:100%;object-fit:cover}
 .iphone .island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:31%;height:27px;border-radius:20px;background:#000;z-index:2}
@@ -97,9 +105,14 @@ footer{padding:34px 0 46px;text-align:center;color:#8a7d74;font-size:12.5px;bord
 @media (max-width:900px){
   .hero-grid,.get{grid-template-columns:1fr}
   .hero{text-align:center;padding-top:40px}.hero p.lead{margin-inline:auto}.secure{justify-content:center}
-  .hero-art{height:auto;display:flex;justify-content:center;margin-top:10px}
-  .drive{display:none}
-  .iphone{position:relative;width:min(280px,76vw)}
+  .hero-art{height:600px;margin-top:20px;width:100%;max-width:420px;margin-inline:auto}
+  .iphone{width:250px;margin-left:-125px}
+  .story-card{width:150px}
+  .story-card.c1{left:-4%;top:110px}.story-card.c2{right:-4%;top:170px}
+  .fl.f1{width:130px;left:-6%;top:0}.fl.f2{width:100px;right:-6%;top:-8px}
+  .fl.f4{width:125px;left:-6%;bottom:-6px}.fl.f6{width:105px;right:-4%;bottom:30px}
+  .fl.f3{width:56px;right:6%;top:300px}.fl.f5{width:52px;left:6%;top:250px}
+  .hnote{display:none}
   .grid4{grid-template-columns:1fr 1fr}
   .bonus{grid-template-columns:1fr}
   .plans{grid-template-columns:1fr}
@@ -125,13 +138,23 @@ footer{padding:34px 0 46px;text-align:center;color:#8a7d74;font-size:12.5px;bord
       <p class="secure"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2ecc8f" stroke-width="2.4"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg>Compra 100% segura · Acceso inmediato</p>
     </div>
     <div class="hero-art">
-      <div class="drive" aria-hidden="true" id="drive"></div>
+      <img class="story-card c1" src="assets/st/s1.jpg" alt="" aria-hidden="true">
+      <img class="story-card c2" src="assets/st/s3.jpg" alt="" aria-hidden="true">
       <div class="iphone">
         <span class="btns"></span><span class="pwr"></span>
         <div class="screen">
           <span class="island"></span>
           <video src="assets/demo-stickers.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demostración: copiar un sticker de Google Drive y pegarlo en una historia de Instagram"></video>
         </div>
+      </div>
+      <img class="fl f1" src="assets/f/f1.png" alt="" aria-hidden="true">
+      <img class="fl f2" src="assets/f/f2.png" alt="" aria-hidden="true">
+      <img class="fl f3" src="assets/f/f5.png" alt="" aria-hidden="true">
+      <img class="fl f4" src="assets/f/f4.png" alt="" aria-hidden="true">
+      <img class="fl f5" src="assets/f/f6.png" alt="" aria-hidden="true">
+      <img class="fl f6" src="assets/f/f7.png" alt="" aria-hidden="true">
+      <div class="hnote" aria-hidden="true">¡copia, pega<br>y listo!
+        <svg width="120" height="70" viewBox="0 0 120 70" fill="none" stroke="#ffb547" stroke-width="3" stroke-linecap="round"><path d="M6 10c30 2 62 14 92 44"/><path d="M84 52l15 4-3-15"/></svg>
       </div>
     </div>
   </div>
@@ -295,11 +318,6 @@ const CATS = [["Buenos días y rutina",2520],["Días de la semana",1600],["Frase
   ["Repostería y comida",480],["Familia y amor",360],["Elementos decorativos",160]];
 document.getElementById('cats').innerHTML = CATS.map(([n,c]) =>
   `<div class="cat">${n}<span>${c.toLocaleString('es-MX')}</span></div>`).join('');
-
-const folder = '<svg width="22" height="22" viewBox="0 0 24 24"><path fill="#5f6368" d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>';
-document.getElementById('drive').innerHTML = ["Buenos días y rutina","Frases y mood","Interacción","Para vender",
-  "Belleza","Fe","Repostería","Familia","Fechas especiales","Vida y estilo"].map(n =>
-  `<div class="row">${folder}<div><b>${n}</b><small>Modificado el 1 dic</small></div></div>`).join('');
 
 const sticky = document.getElementById('sticky'), planes = document.getElementById('planes');
 addEventListener('scroll', () => {
