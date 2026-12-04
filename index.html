@@ -1,320 +1,272 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pack de Stickers para Historias</title>
-<meta name="description" content="Más de 11,000 stickers en español para tus historias de Instagram. Copia, pega y publica en segundos.">
+<meta name="description" content="Más de 18,000 stickers para tus historias de Instagram. Copia, pega y publica en segundos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--pink:#ff5d8f;--pink2:#ffd1df;--lila:#7c5ce0;--ink:#2b1a33;--muted:#6f5f78;--bg:#fff7fa;--card:#fff;--line:#f1dbe5;--ok:#1aa36f}
+:root{--bg:#15141f;--bg2:#1c1a29;--card:#211f31;--line:rgba(255,255,255,.08);--txt:#f4f2f8;--muted:#a9a4b8;--grad:linear-gradient(90deg,#ff4d6d,#e75cf0);--ok:#2ecc8f}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-.wrap{width:min(1080px,100% - 36px);margin-inline:auto}
-h1,h2,h3{font-family:Fredoka,Poppins,sans-serif;line-height:1.12;letter-spacing:-.01em}
-h2{font-size:clamp(28px,4.4vw,42px);text-align:center;margin-bottom:12px}
-.sub{color:var(--muted);text-align:center;max-width:620px;margin:0 auto 34px;font-size:17px}
-section{padding:72px 0}
-.topbar{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:9px 12px;font-weight:500}
-.topbar b{color:#ffd166}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#ff5d8f,#ff7b6b);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:18px 34px;border-radius:999px;box-shadow:0 12px 28px -10px rgba(255,93,143,.75);transition:transform .15s;font-family:Fredoka,Poppins,sans-serif;letter-spacing:.02em;text-transform:uppercase}
-.btn:hover{transform:translateY(-2px)}
-.btn.pulse{animation:pulse 2.2s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 12px 28px -10px rgba(255,93,143,.75),0 0 0 0 rgba(255,93,143,.45)}50%{box-shadow:0 12px 28px -10px rgba(255,93,143,.75),0 0 0 14px rgba(255,93,143,0)}}
-.secure{font-size:13px;color:var(--muted);margin-top:12px}
-/* hero */
-.hero{padding:46px 0 64px;background:radial-gradient(1200px 500px at 50% -10%,#ffd9e6 0,transparent 70%),radial-gradient(600px 400px at 100% 30%,#e9e0ff 0,transparent 70%)}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
-.badge{display:inline-block;background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--pink);margin-bottom:18px}
-.hero h1{font-size:clamp(38px,6vw,64px);margin-bottom:18px}
-.hero h1 em{font-style:normal;color:var(--pink)}
-.hero p.lead{font-size:18px;color:var(--muted);margin-bottom:28px;max-width:520px}
-.checks{list-style:none;display:grid;gap:8px;margin:0 0 28px}
-.checks li{display:flex;gap:10px;align-items:center;font-weight:500}
-.checks li::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
-.hero-art{position:relative;display:flex;justify-content:center;gap:16px}
-/* story mockup */
-.story{position:relative;width:min(250px,44vw);aspect-ratio:9/16;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(43,26,51,.45);border:6px solid #fff;flex:none}
-.story .bar{position:absolute;top:10px;left:12px;right:12px;height:3px;border-radius:3px;background:rgba(255,255,255,.55)}
-.story .bar::after{content:"";position:absolute;inset:0;width:62%;background:#fff;border-radius:3px}
-.story .who{position:absolute;top:20px;left:14px;display:flex;align-items:center;gap:7px;color:#fff;font-size:11px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.3)}
-.story .who i{width:22px;height:22px;border-radius:50%;background:#fff;opacity:.9}
-.story .stk{position:absolute;filter:drop-shadow(0 4px 8px rgba(0,0,0,.12))}
-.s1{background:linear-gradient(160deg,#ffc3d5,#ff8fb1 55%,#ff6f9c)}
-.s2{background:linear-gradient(160deg,#d8ccff,#a58bf0)}
-.s3{background:linear-gradient(160deg,#c4f1e2,#7fd8b8)}
-.s4{background:linear-gradient(160deg,#ffe2c9,#ffb07a)}
-.s5{background:linear-gradient(160deg,#cfe8fb,#86c1ee)}
-.s6{background:linear-gradient(170deg,#2b2b2b,#121212)}
-.story .ph{position:absolute;left:12%;right:12%;top:30%;bottom:26%;border-radius:18px;background:rgba(255,255,255,.35);backdrop-filter:blur(2px)}
-.hero-art .story:nth-child(1){transform:rotate(-5deg) translateY(18px)}
-.hero-art .story:nth-child(2){transform:rotate(4deg)}
-/* benefits */
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+.wrap{width:min(1120px,100% - 36px);margin-inline:auto}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4.2vw,42px);text-align:center;margin-bottom:12px;font-weight:800}
+.sub{color:var(--muted);text-align:center;max-width:600px;margin:0 auto 38px;font-size:17px}
+section{padding:80px 0}
+.grad-txt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#e8365d,#a855f7);color:#fff;text-decoration:none;font-weight:700;font-size:16px;letter-spacing:.02em;text-transform:uppercase;padding:20px 46px;border-radius:999px;box-shadow:0 14px 34px -12px rgba(232,54,93,.7);transition:transform .15s,box-shadow .15s;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(232,54,93,.85)}
+.secure{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--muted);margin-top:16px}
+.secure svg{flex:none}
+.hero{position:relative;overflow:hidden;padding:56px 0 70px;background:radial-gradient(900px 520px at 18% 0%,rgba(232,54,93,.22),transparent 65%),radial-gradient(700px 500px at 85% 40%,rgba(168,85,247,.18),transparent 70%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;margin-bottom:22px}
+.hero h1{font-size:clamp(40px,5.6vw,66px);font-weight:800;margin-bottom:22px}
+.hero p.lead{font-size:19px;color:#cfcadb;max-width:540px;margin-bottom:34px}
+.hero-art{position:relative;height:640px}
+.drive{position:absolute;left:0;top:10px;width:300px;background:#fff;color:#1f1f1f;border-radius:18px;padding:16px 0;box-shadow:0 30px 70px -30px rgba(0,0,0,.7);overflow:hidden;max-height:600px}
+.drive .row{display:flex;gap:16px;align-items:center;padding:11px 22px}
+.drive .row svg{flex:none}
+.drive b{display:block;font-weight:500;font-size:16px}
+.drive small{color:#6b6b72;font-size:12.5px}
+.drive::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(transparent,#fff)}
+.iphone{position:absolute;right:0;top:0;width:300px;padding:11px;border-radius:54px;background:linear-gradient(145deg,#cfd1d6,#8d9097 40%,#5d6066 60%,#b9bcc2);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 0 0 5px #1a1a1c,0 40px 80px -30px rgba(0,0,0,.85)}
+.iphone .screen{position:relative;aspect-ratio:9/19.5;border-radius:44px;overflow:hidden;background:#000}
+.iphone video{width:100%;height:100%;object-fit:cover}
+.iphone .island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:31%;height:27px;border-radius:20px;background:#000;z-index:2}
+.iphone .btns{position:absolute;left:-3px;top:120px;width:4px;height:120px;border-radius:2px;background:linear-gradient(#6b6e74,#9a9da3 15%,#6b6e74 30%,transparent 30%,transparent 42%,#6b6e74 42%,#9a9da3 70%,#6b6e74)}
+.iphone .pwr{position:absolute;right:-3px;top:170px;width:4px;height:84px;border-radius:2px;background:#7d8086}
+.light{background:#faf8fc;color:#1d1a26}
+.light .sub{color:#6c6678}
+.light .card{background:#fff;border:1px solid #eee8f3;box-shadow:0 14px 34px -26px rgba(40,20,60,.35)}
+.light .card p{color:#6c6678}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 10px 30px -22px rgba(43,26,51,.35)}
-.card .ic{width:48px;height:48px;border-radius:14px;background:var(--pink2);display:grid;place-items:center;margin-bottom:14px}
-.card h3{font-size:20px;margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.card .ic{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#ffe0ea,#f1e2ff);display:grid;place-items:center;margin-bottom:16px}
+.card h3{font-size:18px;margin-bottom:6px;font-weight:700}
 .card p{color:var(--muted);font-size:15px}
-/* compare */
-.compare{display:flex;justify-content:center;gap:26px;flex-wrap:wrap}
-.compare figure{text-align:center}
-.compare figcaption{margin-top:14px;font-weight:700;font-family:Fredoka,Poppins,sans-serif;font-size:20px}
-.compare .no figcaption{color:#9a8aa3}
-.compare .yes figcaption{color:var(--pink)}
-.plain-text{position:absolute;left:14%;right:14%;top:44%;color:#fff;font-size:14px;text-align:center;font-weight:500}
-.gallery{display:flex;gap:16px;overflow-x:auto;padding:10px 4px 22px;scroll-snap-type:x mandatory}
-.gallery .story{scroll-snap-align:center;width:210px}
-/* what you get */
-.get{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
-.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.cat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px}
-.cat span{color:var(--pink);font-family:Fredoka,Poppins,sans-serif;font-size:17px}
-.strip{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px}
-.strip img{height:64px;width:auto}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
-.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;position:relative}
-.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:22px;width:36px;height:36px;border-radius:50%;background:var(--lila);color:#fff;display:grid;place-items:center;font-weight:700;font-family:Fredoka,Poppins,sans-serif}
-.step h3{margin:8px 0 6px;font-size:20px}
-.step p{color:var(--muted);font-size:15px}
-/* bonus */
+.carousel{display:flex;gap:18px;overflow-x:auto;padding:6px 18px 26px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.carousel img{flex:none;width:250px;aspect-ratio:9/16;border-radius:22px;scroll-snap-align:center;box-shadow:0 24px 50px -24px rgba(40,20,60,.55)}
+@media (min-width:1340px){.carousel{justify-content:center}}
+.get{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.list{list-style:none;display:grid;gap:14px;margin-bottom:30px}
+.list li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
+.list li::before{content:"";flex:none;margin-top:3px;width:22px;height:22px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:14.5px;font-weight:500}
+.cat span{color:#ff8fb3;font-weight:700;white-space:nowrap}
+.note{color:var(--muted);font-size:14px;margin-top:18px}
 .bonus{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.bonus .card{border:2px dashed #f7b6c8;background:#fffafc}
-.bonus .tag{display:inline-block;background:var(--lila);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:12px;letter-spacing:.04em}
-/* plans */
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:820px;margin:0 auto;align-items:stretch}
-.plan{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px 28px;display:flex;flex-direction:column;text-align:center}
-.plan.top{border:3px solid var(--pink);position:relative;box-shadow:0 30px 60px -30px rgba(255,93,143,.6)}
-.plan.top::before{content:"MÁS ELEGIDO ⭐";position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--pink);color:#fff;font-weight:700;font-size:13px;padding:6px 16px;border-radius:999px;white-space:nowrap}
-.plan h3{font-size:22px;margin-bottom:6px}
-.price{font-family:Fredoka,Poppins,sans-serif;font-size:48px;font-weight:700;margin:6px 0 2px}
-.price small{font-size:18px;color:var(--muted);font-weight:500}
-.once{color:var(--muted);font-size:14px;margin-bottom:18px}
-.plan ul{list-style:none;text-align:left;display:grid;gap:10px;margin:0 0 26px;flex:1}
-.plan li{position:relative;padding-left:24px;font-size:15px}
-.plan li::before{content:"✓";position:absolute;left:0;top:0;color:var(--ok);font-weight:800}
-.plan li.x{color:#a99bb1}
-.plan li.x::before{content:"✕";color:#d2c5d9}
-.plan .btn{width:100%;font-size:16px;padding:17px 18px}
-.plan.basic .btn{background:#fff;color:var(--pink);border:2px solid var(--pink);box-shadow:none}
-/* guarantee */
-.guar{display:flex;gap:26px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px;max-width:820px;margin:0 auto}
-.seal{flex:none;width:120px;height:120px;border-radius:50%;background:conic-gradient(from 0deg,#ffd166,#ffb703,#ffd166,#ffb703,#ffd166);display:grid;place-items:center;font-family:Fredoka,Poppins,sans-serif;font-weight:700;color:#5a3a00;text-align:center;line-height:1.05;font-size:15px;box-shadow:inset 0 0 0 8px rgba(255,255,255,.5)}
-.seal b{font-size:36px;display:block}
-/* faq */
-.faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
-details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.bonus .tag{display:inline-block;background:var(--grad);color:#fff;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;margin-bottom:14px;letter-spacing:.05em}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:860px;margin:0 auto}
+.plan{background:#fff;color:#1d1a26;border:1px solid #eee8f3;border-radius:26px;padding:34px 30px;display:flex;flex-direction:column;text-align:center}
+.plan.top{border:2px solid #e8365d;position:relative;box-shadow:0 30px 60px -30px rgba(232,54,93,.55)}
+.plan.top::before{content:"MÁS ELEGIDO ⭐";position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#e8365d,#a855f7);color:#fff;font-weight:700;font-size:13px;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:#6c6678}
+.from{color:#9a93a8;font-size:14px;margin-top:14px}
+.price{font-size:50px;font-weight:800;letter-spacing:-.03em;margin:2px 0}
+.price small{font-size:18px;font-weight:600;color:#6c6678}
+.once{color:#6c6678;font-size:14px;margin-bottom:22px}
+.plan ul{list-style:none;text-align:left;display:grid;gap:11px;margin:0 0 28px;flex:1}
+.plan li{position:relative;padding-left:26px;font-size:15px}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+.plan li.x{color:#b0a9bb}
+.plan li.x::before{content:"✕";color:#d4cddc}
+.plan .btn{width:100%;padding:18px;font-size:15px}
+.plan.basic .btn{background:#fff;color:#e8365d;border:2px solid #e8365d;box-shadow:none}
+.guar{display:flex;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:32px;max-width:860px;margin:0 auto}
+.seal{flex:none;width:118px;height:118px;border-radius:50%;background:conic-gradient(#ffd166,#f4a261,#ffd166,#f4a261,#ffd166);display:grid;place-items:center;text-align:center;color:#4a2c00;font-weight:800;font-size:13px;line-height:1.1;box-shadow:inset 0 0 0 7px rgba(255,255,255,.45)}
+.seal b{display:block;font-size:38px}
+.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
+details{background:#fff;border:1px solid #eee8f3;border-radius:16px;padding:18px 22px}
 summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::after{content:"+";color:var(--pink);font-size:22px;line-height:1}
+summary::after{content:"+";color:#e8365d;font-size:22px;line-height:1}
 details[open] summary::after{content:"–"}
-details p{color:var(--muted);margin-top:10px;font-size:15px}
-.final{text-align:center;background:linear-gradient(135deg,#2b1a33,#4b2a5e);color:#fff;border-radius:32px;padding:56px 24px}
-.final h2{color:#fff}
-.final .sub{color:#e5d7ee}
-footer{padding:36px 0 48px;text-align:center;color:#9a8aa3;font-size:12.5px}
-footer a{color:inherit}
+details p{color:#6c6678;margin-top:10px;font-size:15px}
+.final{text-align:center;padding:90px 0;background:radial-gradient(700px 360px at 50% 100%,rgba(168,85,247,.25),transparent 70%),var(--bg)}
+.final .secure{justify-content:center}
+footer{padding:34px 0 46px;text-align:center;color:#7d778c;font-size:12.5px;border-top:1px solid var(--line)}
 .sticky-cta{display:none}
-@media (max-width:860px){
+@media (max-width:900px){
   .hero-grid,.get{grid-template-columns:1fr}
-  .hero{text-align:center}.hero p.lead{margin-inline:auto}.checks{justify-items:center}
+  .hero{text-align:center;padding-top:40px}.hero p.lead{margin-inline:auto}.secure{justify-content:center}
+  .hero-art{height:auto;display:flex;justify-content:center;margin-top:10px}
+  .drive{display:none}
+  .iphone{position:relative;width:min(280px,76vw)}
   .grid4{grid-template-columns:1fr 1fr}
-  .steps,.bonus{grid-template-columns:1fr;gap:26px}
+  .bonus{grid-template-columns:1fr}
   .plans{grid-template-columns:1fr}
   .plans .plan.top{order:-1}
   .guar{flex-direction:column;text-align:center}
-  section{padding:56px 0}
-  .sticky-cta{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;transform:translateY(140%);transition:transform .3s}
+  section{padding:60px 0}
+  .sticky-cta{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;transform:translateY(150%);transition:transform .3s}
   .sticky-cta.show{transform:none}
-  .sticky-cta .btn{width:100%;font-size:16px}
+  .sticky-cta .btn{width:100%;padding:17px}
 }
-@media (max-width:520px){.strip img{height:46px}.grid4{grid-template-columns:1fr}.cats{grid-template-columns:1fr}.story{width:min(200px,42vw)}}
+@media (max-width:540px){.grid4,.cats{grid-template-columns:1fr}.carousel img{width:220px}.btn{padding:19px 30px}}
 </style>
 </head>
 <body>
 
-<div class="topbar">🎄 Precio de lanzamiento por tiempo limitado · <b>Acceso inmediato</b></div>
-
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="badge">✨ 100% en español · hecho para México</span>
-      <h1>+11,000 stickers para que tus <em>historias</em> se vean increíbles</h1>
-      <p class="lead">Deja atrás las historias sin chiste. Copia, pega y publica en segundos, directo en Instagram.</p>
-      <ul class="checks">
-        <li>Frases mexicanas listas para usar</li>
-        <li>Funciona en Android y iPhone</li>
-        <li>Sin descargar apps pesadas</li>
-      </ul>
-      <a class="btn pulse" href="#planes">Quiero mis stickers</a>
-      <p class="secure">🔒 Pago 100% seguro · Acceso inmediato a tu correo</p>
+      <span class="badge">⭐ El pack más completo</span>
+      <h1><span class="grad-txt">+18,000 Stickers</span><br>para que tus historias se hagan virales</h1>
+      <p class="lead">Convierte tus historias comunes en contenido increíblemente bonito y profesional en segundos, copiando y pegando directo en Instagram.</p>
+      <a class="btn" href="#planes">Quiero mis stickers</a>
+      <p class="secure"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2ecc8f" stroke-width="2.4"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg>Compra 100% segura · Acceso inmediato</p>
     </div>
     <div class="hero-art">
-      <div class="story s1"><span class="bar"></span><span class="who"><i></i>tu_perfil</span><div class="ph"></div>
-        <img class="stk" src="assets/s/hero1.png" style="left:8%;top:13%;width:84%" alt="">
-        <img class="stk" src="assets/s/hero2.png" style="left:22%;bottom:9%;width:58%" alt="">
-        <img class="stk" src="assets/s/deco1.png" style="right:8%;top:30%;width:18%" alt=""></div>
-      <div class="story s2"><span class="bar"></span><span class="who"><i></i>tu_perfil</span><div class="ph"></div>
-        <img class="stk" src="assets/s/hero3.png" style="left:10%;top:14%;width:80%" alt="">
-        <img class="stk" src="assets/s/hero4.png" style="left:16%;bottom:10%;width:68%" alt="">
-        <img class="stk" src="assets/s/deco2.png" style="left:7%;top:48%;width:20%" alt=""></div>
+      <div class="drive" aria-hidden="true" id="drive"></div>
+      <div class="iphone">
+        <span class="btns"></span><span class="pwr"></span>
+        <div class="screen">
+          <span class="island"></span>
+          <video src="assets/demo-stickers.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demostración: copiar un sticker de Google Drive y pegarlo en una historia de Instagram"></video>
+        </div>
+      </div>
     </div>
   </div>
 </header>
 
-<section>
+<section class="light">
   <div class="wrap">
-    <h2>Por qué te van a encantar</h2>
-    <p class="sub">El detalle que hace que la gente se detenga a ver tus historias en lugar de pasarlas.</p>
+    <h2>Por qué te va a encantar</h2>
+    <p class="sub">El secreto de las creadoras para tener un perfil que transmite confianza y belleza.</p>
     <div class="grid4">
-      <div class="card"><div class="ic">💖</div><h3>Historias más bonitas</h3><p>Un estilo cuidado y profesional en cada publicación, sin saber diseño.</p></div>
-      <div class="card"><div class="ic">👀</div><h3>Más atención</h3><p>Frases y elementos que hacen que tus seguidores se queden a leer.</p></div>
-      <div class="card"><div class="ic">💬</div><h3>Más interacción</h3><p>Stickers para encuestas, preguntas y respuestas que invitan a participar.</p></div>
-      <div class="card"><div class="ic">⚡</div><h3>Listo en segundos</h3><p>Nada de crear desde cero: copias, pegas y publicas.</p></div>
+      <div class="card"><div class="ic">✨</div><h3>Historias más bonitas</h3><p>Un estilo elegante y profesional que refleja el valor de tu trabajo.</p></div>
+      <div class="card"><div class="ic">👀</div><h3>Retén la atención</h3><p>Elementos que hacen que la gente se detenga a leer lo que tienes que decir.</p></div>
+      <div class="card"><div class="ic">💬</div><h3>Más interacción</h3><p>Stickers que invitan a responder, votar y escribirte.</p></div>
+      <div class="card"><div class="ic">⚡</div><h3>Contenido rápido</h3><p>No pierdas tiempo creando. Copia, pega y publica en segundos.</p></div>
     </div>
   </div>
 </section>
 
-<section style="background:#fff">
-  <div class="wrap">
-    <h2>Mira la diferencia</h2>
-    <p class="sub">La misma historia, con y sin stickers.</p>
-    <div class="compare">
-      <figure class="no"><div class="story s5"><span class="bar"></span><span class="who"><i></i>tu_perfil</span><div class="ph"></div><p class="plain-text">buenos días, nuevo pedido disponible</p></div><figcaption>Sin stickers 😕</figcaption></figure>
-      <figure class="yes"><div class="story s5"><span class="bar"></span><span class="who"><i></i>tu_perfil</span><div class="ph"></div>
-        <img class="stk" src="assets/s/cmp1.png" style="left:10%;top:12%;width:80%" alt="">
-        <img class="stk" src="assets/s/cmp2.png" style="left:18%;bottom:10%;width:64%" alt="">
-        <img class="stk" src="assets/s/deco3.png" style="right:6%;top:34%;width:20%" alt=""></div><figcaption>Con stickers 😍</figcaption></figure>
-    </div>
+<section class="light" style="padding-top:0">
+  <h2>Mira cómo pueden quedar tus historias</h2>
+  <p class="sub">Olvídate de los textos sin gracia. Dale personalidad a cada publicación.</p>
+  <div class="carousel">
+    <img src="assets/st/s1.jpg" alt="Historia con stickers de frases">
+    <img src="assets/st/s3.jpg" alt="Historia de café con stickers">
+    <img src="assets/st/s2.jpg" alt="Historia con stickers de belleza">
+    <img src="assets/st/s5.jpg" alt="Historia de pastel con stickers">
+    <img src="assets/st/s4.jpg" alt="Historia con stickers de negocio y fe">
   </div>
+  <div style="text-align:center;margin-top:14px"><a class="btn" href="#planes">Quiero transformar mis historias</a></div>
 </section>
 
 <section>
-  <div class="wrap">
-    <h2>Ideas para cada momento</h2>
-    <p class="sub">Rutina, frases, ventas, fechas especiales… siempre vas a tener un sticker para lo que quieras contar.</p>
-    <div class="gallery">
-      <div class="story s3"><span class="bar"></span><span class="who"><i></i>tu_perfil</span><div class="ph"></div><img class="stk" src="assets/s/g1.png" style="left:8%;top:14%;width:84%" alt=""><img class="stk" src="assets/s/g2.png" style="left:18%;bottom:10%;width:64%" alt=""></div>
-      <div class="story s4"><span class="bar"></span><span class="who"><i></i>tu_perfil</span><div class="ph"></div><img class="stk" src="assets/s/g3.png" style="left:10%;top:13%;width:80%" alt=""><img class="stk" src="assets/s/g4.png" style="left:14%;bottom:9%;width:72%" alt=""></div>
-      <div class="story s6"><span class="bar"></span><span class="who"><i></i>tu_perfil</span><div class="ph" style="background:rgba(255,255,255,.12)"></div><img class="stk" src="assets/s/g5.png" style="left:10%;top:13%;width:80%" alt=""><img class="stk" src="assets/s/g6.png" style="left:20%;bottom:10%;width:60%" alt=""></div>
-      <div class="story s1"><span class="bar"></span><span class="who"><i></i>tu_perfil</span><div class="ph"></div><img class="stk" src="assets/s/g7.png" style="left:8%;top:14%;width:84%" alt=""><img class="stk" src="assets/s/g8.png" style="left:16%;bottom:10%;width:68%" alt=""></div>
-      <div class="story s2"><span class="bar"></span><span class="who"><i></i>tu_perfil</span><div class="ph"></div><img class="stk" src="assets/s/g9.png" style="left:10%;top:13%;width:80%" alt=""><img class="stk" src="assets/s/g10.png" style="left:18%;bottom:10%;width:64%" alt=""></div>
-    </div>
-    <div style="text-align:center;margin-top:18px"><a class="btn" href="#planes">Quiero transformar mis historias</a></div>
-  </div>
-</section>
-
-<section style="background:#fff">
   <div class="wrap get">
     <div>
       <h2 style="text-align:left">Lo que recibes al instante</h2>
-      <p class="sub" style="text-align:left;margin-left:0">Todo organizado por categorías en Google Drive, para que encuentres el sticker que buscas en segundos.</p>
+      <p class="sub" style="text-align:left;margin-left:0">Un arsenal completo para que nunca te quedes sin ideas para tus historias.</p>
+      <ul class="list">
+        <li>+18,000 stickers en estilos elegantes y divertidos</li>
+        <li>Organizados por categorías</li>
+        <li>Solo copiar y pegar en Instagram</li>
+        <li>Acceso inmediato después del pago</li>
+        <li>Funciona en Android y iPhone</li>
+      </ul>
+      <a class="btn" href="#planes">Quiero mi acceso</a>
+    </div>
+    <div>
       <div class="cats" id="cats"></div>
+      <p class="note">El video de arriba es una demostración rápida. Con tu acceso recibes un tutorial paso a paso para Android y iPhone.</p>
     </div>
-    <div class="strip" id="strip"></div>
   </div>
 </section>
 
-<section>
+<section style="background:var(--bg2)">
   <div class="wrap">
-    <h2>Así de fácil se usa</h2>
-    <p class="sub">Solo necesitas Google Drive, que es gratis y ligero. Los stickers no ocupan espacio en tu celular.</p>
-    <div class="steps">
-      <div class="step"><h3>Abre tu acceso</h3><p>Recibes el enlace en tu correo apenas se confirma el pago.</p></div>
-      <div class="step"><h3>Elige y copia</h3><p>Entra a la categoría, abre el sticker y toca “Copiar”.</p></div>
-      <div class="step"><h3>Pega en tu historia</h3><p>En Instagram, mantén presionado y toca “Pegar”. Ajusta el tamaño y listo.</p></div>
-    </div>
-    <p class="sub" style="margin-top:26px;margin-bottom:0;font-size:14px">Incluye un tutorial paso a paso para Android y iPhone.</p>
-  </div>
-</section>
-
-<section style="background:#fff">
-  <div class="wrap">
-    <h2>Bonos del plan Premium</h2>
-    <p class="sub">Llévatelos gratis al elegir el plan Premium hoy.</p>
+    <h2>Bonos exclusivos</h2>
+    <p class="sub">Eligiendo el plan Premium hoy, te llevas estos regalos totalmente gratis.</p>
     <div class="bonus">
-      <div class="card"><span class="tag">BONO 1</span><h3>160 elementos decorativos</h3><p>Corazones, destellos, flechas, subrayados y palomitas en 8 colores, para combinar con tus frases.</p></div>
-      <div class="card"><span class="tag">BONO 2</span><h3>40 fondos para historias</h3><p>Fondos degradados y con textura en tamaño de historia (1080×1920), listos para escribir encima.</p></div>
-      <div class="card"><span class="tag">BONO 3</span><h3>Pack de fechas especiales</h3><p>Navidad, Año Nuevo, Día de Reyes, San Valentín, Día de las Madres y más, en todos los estilos.</p></div>
+      <div class="card"><span class="tag">BONO 01</span><h3>160 elementos decorativos</h3><p>Corazones, destellos, flechas, subrayados y palomitas en 8 colores para combinar con tus frases.</p></div>
+      <div class="card"><span class="tag">BONO 02</span><h3>40 fondos para historias</h3><p>Fondos degradados y con textura en tamaño de historia (1080×1920), listos para escribir encima.</p></div>
+      <div class="card"><span class="tag">BONO 03</span><h3>Categorías especiales</h3><p>Belleza, fe, repostería, familia, fechas especiales y stickers para vender.</p></div>
     </div>
   </div>
 </section>
 
-<section id="planes">
+<section class="light" id="planes">
   <div class="wrap">
     <h2>Elige tu plan</h2>
-    <p class="sub">Un pago único, sin mensualidades.</p>
+    <p class="sub">Una inversión pequeña para un cambio enorme en tu perfil.</p>
     <div class="plans">
       <div class="plan basic">
         <h3>Plan Básico</h3>
-        <div class="price"><small>$</small><span data-price="basico">79</span> <small>MXN</small></div>
+        <p class="from">Por solo</p>
+        <div class="price">$79 <small>MXN</small></div>
         <p class="once">pago único</p>
         <ul>
-          <li><span data-count="basico">+8,000</span> stickers de frases</li>
-          <li>5 categorías: rutina, días, frases, interacción y estilo de vida</li>
+          <li>+12,000 stickers</li>
+          <li>Rutina, días, frases, interacción y estilo de vida</li>
           <li>Acceso por Google Drive</li>
           <li>Tutorial Android y iPhone</li>
-          <li class="x">Stickers para vender</li>
-          <li class="x">Bonos (elementos, fondos y fechas)</li>
+          <li class="x">Stickers para vender y categorías especiales</li>
+          <li class="x">Bonos</li>
         </ul>
         <a class="btn" data-checkout="basico" href="#">Quiero el Básico</a>
       </div>
       <div class="plan top">
         <h3>Plan Premium</h3>
-        <div class="price"><small>$</small><span data-price="premium">149</span> <small>MXN</small></div>
+        <p class="from">Por solo</p>
+        <div class="price">$149 <small>MXN</small></div>
         <p class="once">pago único · acceso para siempre</p>
         <ul>
-          <li><b><span data-count="premium">+11,000</span> stickers</b> en 7 estilos y 8 colores</li>
-          <li>Todas las categorías, incluida <b>“Para vender”</b></li>
-          <li>Bono 1: 160 elementos decorativos</li>
-          <li>Bono 2: 40 fondos para historias</li>
-          <li>Bono 3: pack de fechas especiales</li>
+          <li><b>+18,000 stickers</b> (todas las categorías)</li>
+          <li>Stickers para vender</li>
+          <li>Bono 01: 160 elementos decorativos</li>
+          <li>Bono 02: 40 fondos para historias</li>
+          <li>Bono 03: categorías especiales</li>
           <li>Soporte por WhatsApp</li>
         </ul>
-        <a class="btn pulse" data-checkout="premium" href="#">Quiero el Premium</a>
-        <p class="secure">🔒 Pago seguro · Acceso inmediato</p>
+        <a class="btn" data-checkout="premium" href="#">Quiero el Premium</a>
       </div>
     </div>
   </div>
 </section>
 
-<section style="padding-top:0">
+<section style="padding-top:70px">
   <div class="wrap">
     <div class="guar">
       <div class="seal"><span><b>7</b>DÍAS DE<br>GARANTÍA</span></div>
       <div>
         <h3 style="font-size:26px;margin-bottom:8px">Cero riesgo</h3>
-        <p style="color:var(--muted)">Entra, prueba los stickers en tus historias y, si no te encantan, escríbenos dentro de los primeros 7 días y te devolvemos el 100% de tu dinero. Sin preguntas.</p>
+        <p style="color:var(--muted)">Entra, descarga tus stickers y pruébalos en tus historias. Si por cualquier motivo sientes que no es para ti, escríbenos dentro de los primeros 7 días y te devolvemos el 100% de tu dinero. Sin preguntas.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section style="background:#fff">
+<section class="light">
   <div class="wrap">
     <h2>Preguntas frecuentes</h2>
     <p class="sub">Todo lo que necesitas saber antes de empezar.</p>
     <div class="faq">
-      <details><summary>¿Cómo recibo mi acceso?</summary><p>En cuanto se confirma tu pago, te llega un correo con el enlace a la carpeta de Google Drive con todos los stickers y el tutorial.</p></details>
+      <details><summary>¿Cómo recibo mi acceso?</summary><p>En cuanto se confirma tu pago, te llega un correo con el enlace para entrar a tu material. El acceso es inmediato.</p></details>
       <details><summary>¿Funciona en Android y iPhone?</summary><p>Sí. Copias el sticker desde Google Drive y lo pegas en tu historia de Instagram. El tutorial explica el paso a paso en los dos sistemas.</p></details>
-      <details><summary>¿Tengo que descargar una app?</summary><p>No. Solo necesitas Google Drive, que es gratuito. Los stickers se quedan en la nube y no ocupan espacio en tu celular.</p></details>
-      <details><summary>¿Los stickers están en español?</summary><p>Sí, todas las frases están en español y con expresiones que usamos en México.</p></details>
-      <details><summary>¿Es un pago único?</summary><p>Sí. Pagas una sola vez, no hay mensualidades ni cobros automáticos.</p></details>
+      <details><summary>¿Tengo que descargar una app?</summary><p>No. Solo necesitas Google Drive, que es gratuito y ligero. Los stickers se quedan en la nube y no ocupan espacio en tu celular.</p></details>
+      <details><summary>¿Es un pago único?</summary><p>Sí. Pagas una sola vez, sin mensualidades ni cobros automáticos.</p></details>
       <details><summary>¿Y si no me gusta?</summary><p>Tienes 7 días de garantía. Si no te convence, te devolvemos el 100% de tu dinero.</p></details>
     </div>
   </div>
 </section>
 
-<section>
+<section class="final">
   <div class="wrap">
-    <div class="final">
-      <h2>¿Lista para que tus historias se vean irresistibles?</h2>
-      <p class="sub">Empieza hoy con un pago único y acceso inmediato.</p>
-      <a class="btn pulse" href="#planes">Liberar mi acceso ahora</a>
-    </div>
+    <h2>¿Lista para que tus historias sean irresistibles?</h2>
+    <p class="sub">Empieza hoy con un pago único y acceso inmediato.</p>
+    <a class="btn" href="#planes">Liberar mi acceso ahora</a>
+    <p class="secure">Pago seguro procesado en un entorno cifrado.</p>
   </div>
 </section>
 
@@ -328,7 +280,7 @@ footer a{color:inherit}
 <div class="sticky-cta" id="sticky"><a class="btn" href="#planes">Quiero mis stickers</a></div>
 
 <script>
-/* === Troque aqui os links de checkout e os preços === */
+/* === Troque aqui os links de checkout === */
 const CHECKOUT = {
   basico:  "#CHECKOUT_BASICO",
   premium: "#CHECKOUT_PREMIUM"
@@ -338,21 +290,22 @@ document.querySelectorAll('[data-checkout]').forEach(a => {
   a.href = url + (url.startsWith('http') ? location.search : '');
 });
 
-const CATS = [
-  ["Buenos días y rutina", 30], ["Días de la semana", 20], ["Frases y mood", 40],
-  ["Interacción", 30], ["Vida y estilo", 30], ["Para vender", 35], ["Fechas especiales", 20]
-];
-const perPhrase = 7 * 8; // estilos × colores
-document.getElementById('cats').innerHTML = CATS.map(([n, f]) =>
-  `<div class="cat">${n}<span>${(f * perPhrase).toLocaleString('es-MX')}</span></div>`).join('');
-const strip = document.getElementById('strip');
-for (let i = 1; i <= 18; i++) strip.insertAdjacentHTML('beforeend', `<img src="assets/s/m${i}.png" alt="">`);
+const CATS = [["Buenos días y rutina",2520],["Días de la semana",1600],["Frases y mood",3320],["Interacción",2400],
+  ["Vida y estilo",2400],["Para vender",2920],["Fechas especiales",1600],["Belleza",480],["Fe",480],
+  ["Repostería y comida",480],["Familia y amor",360],["Elementos decorativos",160]];
+document.getElementById('cats').innerHTML = CATS.map(([n,c]) =>
+  `<div class="cat">${n}<span>${c.toLocaleString('es-MX')}</span></div>`).join('');
+
+const folder = '<svg width="22" height="22" viewBox="0 0 24 24"><path fill="#5f6368" d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>';
+document.getElementById('drive').innerHTML = ["Buenos días y rutina","Frases y mood","Interacción","Para vender",
+  "Belleza","Fe","Repostería","Familia","Fechas especiales","Vida y estilo"].map(n =>
+  `<div class="row">${folder}<div><b>${n}</b><small>Modificado el 1 dic</small></div></div>`).join('');
 
 const sticky = document.getElementById('sticky'), planes = document.getElementById('planes');
 addEventListener('scroll', () => {
   const r = planes.getBoundingClientRect();
-  sticky.classList.toggle('show', scrollY > 600 && (r.top > innerHeight || r.bottom < 0));
-}, {passive: true});
+  sticky.classList.toggle('show', scrollY > 700 && (r.top > innerHeight || r.bottom < 0));
+}, {passive:true});
 </script>
 </body>
 </html>
