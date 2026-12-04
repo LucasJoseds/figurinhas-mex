@@ -76,6 +76,9 @@ section{padding:80px 0}
 .cat span{color:#ffb547;font-weight:700;white-space:nowrap}
 .note{color:var(--muted);font-size:14px;margin-top:18px}
 .bonus{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bonus .card{padding:0 0 26px;overflow:hidden}
+.bonus .card > :not(.bonus-img){margin-left:26px;margin-right:26px}
+.bonus-img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:20px}
 .bonus .tag{display:inline-block;background:var(--grad);color:#fff;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;margin-bottom:14px;letter-spacing:.05em}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:860px;margin:0 auto}
 .plan{background:#fff;color:#241c18;border:1px solid #efe4d9;border-radius:26px;padding:34px 30px;display:flex;flex-direction:column;text-align:center}
@@ -222,9 +225,9 @@ footer{padding:34px 0 46px;text-align:center;color:#8a7d74;font-size:12.5px;bord
     <h2>Bonos exclusivos</h2>
     <p class="sub">Eligiendo el plan Premium hoy, te llevas estos regalos totalmente gratis.</p>
     <div class="bonus">
-      <div class="card"><span class="tag">BONO 01</span><h3>+7,000 stickers exclusivos</h3><p>Diseños elegantes y modernos, listos para transformar cualquier historia en contenido de impacto.</p></div>
-      <div class="card"><span class="tag">BONO 02</span><h3>+200 sombras elegantes</h3><p>Efectos de sombra profesionales (persianas, ventanas, hojas y luz) que elevan el visual de tus historias al instante.</p></div>
-      <div class="card"><span class="tag">BONO 03</span><h3>40 fondos para historias</h3><p>Fondos degradados y con textura en tamaño de historia (1080×1920), listos para escribir encima.</p></div>
+      <div class="card"><img class="bonus-img" src="assets/bonos/bono1.jpg" alt="Vista previa del bono 1" loading="lazy"><span class="tag">BONO 01</span><h3>+7,000 stickers exclusivos</h3><p>Diseños elegantes y modernos, listos para transformar cualquier historia en contenido de impacto.</p></div>
+      <div class="card"><img class="bonus-img" src="assets/bonos/bono2.jpg" alt="Vista previa del bono 2" loading="lazy"><span class="tag">BONO 02</span><h3>+200 sombras elegantes</h3><p>Efectos de sombra profesionales (persianas, ventanas, hojas y luz) que elevan el visual de tus historias al instante.</p></div>
+      <div class="card"><img class="bonus-img" src="assets/bonos/bono3.jpg" alt="Vista previa del bono 3" loading="lazy"><span class="tag">BONO 03</span><h3>40 fondos para historias</h3><p>Fondos degradados y con textura en tamaño de historia (1080×1920), listos para escribir encima.</p></div>
     </div>
   </div>
 </section>
