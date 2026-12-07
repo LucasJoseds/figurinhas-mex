@@ -87,22 +87,32 @@ section{padding:80px 0}
 .bonus .card > :not(.bonus-img){margin-left:26px;margin-right:26px}
 .bonus-img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:20px}
 .bonus .tag{display:inline-block;background:var(--grad);color:#fff;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;margin-bottom:14px;letter-spacing:.05em}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:860px;margin:0 auto}
-.plan{background:#fff;color:#241c18;border:1px solid #efe4d9;border-radius:26px;padding:34px 30px;display:flex;flex-direction:column;text-align:center}
-.plan.top{border:2px solid #ff5a36;position:relative;box-shadow:0 30px 60px -30px rgba(255,90,54,.5)}
-.plan.top::before{content:"MÁS ELEGIDO ⭐";position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#ff5a36,#ff9f2e);color:#fff;font-weight:700;font-size:13px;padding:6px 16px;border-radius:999px;white-space:nowrap}
-.plan h3{font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:#75685f}
-.from{color:#a3958a;font-size:14px;margin-top:14px}
-.price{font-size:50px;font-weight:800;letter-spacing:-.03em;margin:2px 0}
-.price small{font-size:18px;font-weight:600;color:#75685f}
-.once{color:#75685f;font-size:14px;margin-bottom:22px}
-.plan ul{list-style:none;text-align:left;display:grid;gap:11px;margin:0 0 28px;flex:1}
-.plan li{position:relative;padding-left:26px;font-size:15px}
-.plan li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
-.plan li.x{color:#b3a79e}
-.plan li.x::before{content:"✕";color:#dccfc4}
-.plan .btn{width:100%;padding:18px;font-size:15px}
-.plan.basic .btn{background:#fff;color:#ff5a36;border:2px solid #ff5a36;box-shadow:none}
+.pricing{background:#fff;color:#0f172a}
+.pricing h2{color:#0f172a}.pricing .sub{color:#475569;margin-bottom:64px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:896px;margin:0 auto;align-items:center}
+.plan{border-radius:24px;padding:32px;text-align:left}
+.plan.basic{background:#fff;border:1px solid #e2e8f0;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.plan.top{background:#0f172a;border:1px solid #1e293b;position:relative;z-index:1;box-shadow:0 25px 50px -12px rgba(0,0,0,.25)}
+.plan .badge-top{position:absolute;top:-20px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#f43f5e,#a855f7);color:#fff;padding:6px 24px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 10px 15px -3px rgba(0,0,0,.1)}
+.plan h3{font-size:20px;font-weight:700;margin-bottom:8px;letter-spacing:0;text-transform:none}
+.plan.basic h3{color:#475569}.plan.top h3{color:#fb7185;margin-top:8px}
+.plan .pr{margin-bottom:24px;line-height:1.2}
+.plan .pr small{font-size:14px;color:#64748b}
+.plan .pr b{font-weight:900;letter-spacing:-.02em}
+.plan.basic .pr b{font-size:36px;color:#0f172a}.plan.top .pr b{font-size:48px;color:#fff}
+.plan .pr i{white-space:nowrap;font-style:normal;color:#64748b;font-size:16px}.plan.top .pr i,.plan.top .pr small{color:#94a3b8}
+.plan ul{list-style:none;display:grid;gap:16px;margin:0 0 32px}
+.plan li{display:flex;align-items:center;gap:12px;font-size:16px}
+.plan.basic li{color:#475569}
+.plan.basic li svg{width:20px;height:20px;color:#94a3b8;flex:none}
+.plan.top li{color:#e2e8f0;font-weight:500;align-items:flex-start}
+.plan.top li .ck{margin-top:2px;border-radius:50%;background:rgba(244,63,94,.2);padding:2px;display:flex;flex:none}
+.plan.top li svg{width:16px;height:16px;color:#fb7185}
+.plan .b-basic{display:block;width:100%;padding:16px;border-radius:999px;font-weight:700;color:#e11d48;background:#fff1f2;border:1px solid #fecdd3;text-align:center;text-decoration:none;transition:background .2s}
+.plan .b-basic:hover{background:#ffe4e6}
+.plan .b-top{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border-radius:999px;font-weight:600;font-size:16px;color:#fff;text-decoration:none;background:linear-gradient(90deg,#e11d48,#9333ea);box-shadow:0 8px 20px -6px rgba(225,29,72,.4);transition:transform .3s,box-shadow .3s}
+.plan .b-top:hover{transform:translateY(-4px);box-shadow:0 12px 25px -6px rgba(225,29,72,.6)}
+.plan .safe{text-align:center;color:#94a3b8;font-size:12px;margin-top:16px}
 .guar{display:flex;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:32px;max-width:860px;margin:0 auto}
 .seal{flex:none;width:118px;height:118px;border-radius:50%;background:conic-gradient(#ffd166,#f4a261,#ffd166,#f4a261,#ffd166);display:grid;place-items:center;text-align:center;color:#4a2c00;font-weight:800;font-size:13px;line-height:1.1;box-shadow:inset 0 0 0 7px rgba(255,255,255,.45)}
 .seal b{display:block;font-size:38px}
@@ -130,7 +140,8 @@ footer{padding:34px 0 46px;text-align:center;color:#8a7d74;font-size:12.5px;bord
   .grid4{grid-template-columns:1fr 1fr}
   .bonus{grid-template-columns:1fr}
   .plans{grid-template-columns:1fr}
-  .plans .plan.top{order:-1}
+  .plans .plan.top{order:-1;margin-top:20px}
+  .plan.top .pr b{font-size:40px}
   .guar{flex-direction:column;text-align:center}
   section{padding:60px 0}
   .sticky-cta{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;transform:translateY(150%);transition:transform .3s}
@@ -235,38 +246,37 @@ footer{padding:34px 0 46px;text-align:center;color:#8a7d74;font-size:12.5px;bord
   </div>
 </section>
 
-<section class="light" id="planes">
+<section class="pricing" id="planes">
   <div class="wrap">
     <h2>Elige tu plan</h2>
-    <p class="sub">Una inversión pequeña para un cambio enorme en tu perfil.</p>
+    <p class="sub">Una inversión pequeña para un cambio enorme en el look de tu perfil.</p>
     <div class="plans">
       <div class="plan basic">
-        <h3>Plan Básico</h3>
-        <p class="from">Por solo</p>
-        <div class="price">$79 <small>MXN</small></div>
-        <p class="once">pago único</p>
+        <h3>PLAN BÁSICO</h3>
+        <div class="pr"><small>Por solo</small><br><b>$79 MXN</b><i>/ único</i></div>
         <ul>
-          <li>+11,000 stickers</li>
-          <li>Organizados por categorías</li>
-          <li>Acceso por Google Drive</li>
-          <li>Tutorial Android y iPhone</li>
-          <li class="x">Bonos exclusivos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>+11,000 stickers</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Organizados por categorías</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Acceso por Google Drive</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Tutorial Android y iPhone</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Garantía de 7 días</li>
         </ul>
-        <a class="btn" data-checkout="basico" href="#">Quiero el Básico</a>
+        <a class="b-basic" data-checkout="basico" href="#">PLAN BÁSICO</a>
       </div>
       <div class="plan top">
-        <h3>Plan Premium</h3>
-        <p class="from">Por solo</p>
-        <div class="price">$149 <small>MXN</small></div>
-        <p class="once">pago único · acceso para siempre</p>
+        <div class="badge-top">MÁS ELEGIDO ⭐️</div>
+        <h3>PLAN PREMIUM</h3>
+        <div class="pr"><small>Por solo</small><br><b>$149 MXN</b><i>/ único</i></div>
         <ul>
-          <li><b>+11,000 stickers</b></li>
-          <li>Bono 01: +7,000 stickers exclusivos</li>
-          <li>Bono 02: +200 sombras elegantes</li>
-          <li>Bono 03: 40 fondos para historias</li>
-          <li>Tutorial Android y iPhone</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span><span>+11,000 stickers</span></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span><span>Los 3 bonos incluidos</span></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span><span>+7,000 stickers exclusivos extra</span></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span><span>+200 sombras y 40 fondos</span></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span><span>Acceso para siempre</span></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span><span>Garantía de 7 días</span></li>
         </ul>
-        <a class="btn" data-checkout="premium" href="#">Quiero el Premium</a>
+        <a class="b-top" data-checkout="premium" href="#">QUIERO EL PLAN PREMIUM</a>
+        <p class="safe">Pago seguro • Acceso inmediato</p>
       </div>
     </div>
   </div>
