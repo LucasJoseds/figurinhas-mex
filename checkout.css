@@ -62,7 +62,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .ck-summary{padding:22px}
 .ck-summary .ck-h{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .ck-product{display:flex;gap:14px;align-items:flex-start}
-.ck-product img{width:72px;height:72px;border-radius:12px;object-fit:cover;object-position:top;flex:none;background:#241c18}
+.ck-product img{width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none;background:#241c18}
 .ck-product strong{font-size:16px}
 .ck-product p{font-size:13px;color:var(--muted);margin:3px 0 4px}
 .ck-stars{color:#f4a428;font-size:13px;letter-spacing:1px}.ck-stars em{font-style:normal;color:var(--muted);letter-spacing:0;margin-left:3px}
