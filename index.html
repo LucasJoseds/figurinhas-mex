@@ -60,20 +60,20 @@ section{padding:80px 0}
 .card .ic{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#ffe6d6,#fff1cf);display:grid;place-items:center;margin-bottom:16px}
 .card h3{font-size:18px;margin-bottom:6px;font-weight:700}
 .card p{color:var(--muted);font-size:15px}
-/* ── Story carousel (phone mockup style) ── */
-.story-stage{position:relative;width:100%;overflow:hidden;padding:40px 0 36px}
-.story-track-wrap{display:flex;justify-content:center;align-items:center;gap:0;min-height:600px}
-.story-side{flex:none;width:120px;aspect-ratio:9/16;border-radius:16px;overflow:hidden;opacity:.45;transform:scale(.82);transition:opacity .35s,transform .35s;pointer-events:none}
-.story-side img{width:100%;height:100%;object-fit:cover;border-radius:16px}
-.story-phone{flex:none;position:relative;width:260px;padding:10px;border-radius:48px;background:linear-gradient(145deg,#d4d6db,#8e929a 40%,#60636a 60%,#b8bbc0);box-shadow:inset 0 0 0 2px rgba(255,255,255,.32),inset 0 0 0 4px #17181b,0 36px 70px -26px rgba(0,0,0,.85);z-index:5}
-.story-phone .sp-btns{position:absolute;left:-3px;top:110px;width:3px;height:110px;border-radius:2px;background:linear-gradient(#5f6368,#9fa2a8 15%,#5f6368 30%,transparent 30%,transparent 42%,#5f6368 42%,#9fa2a8 70%,#5f6368)}
-.story-phone .sp-pwr{position:absolute;right:-3px;top:155px;width:3px;height:76px;border-radius:2px;background:#78797e}
-.story-phone .sp-screen{position:relative;aspect-ratio:9/19.5;border-radius:40px;overflow:hidden;background:#000}
-.story-phone .sp-island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:28%;height:22px;border-radius:18px;background:#000;z-index:2}
-.story-phone .sp-screen img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .28s}
-.story-dots{display:flex;justify-content:center;gap:7px;margin-top:22px}
-.story-dots button{width:8px;height:8px;border-radius:50%;border:none;background:rgba(255,255,255,.25);cursor:pointer;padding:0;transition:background .2s,transform .2s}
-.story-dots button.active{background:#ff6a3d;transform:scale(1.25)}
+/* ── Story carousel ── */
+.srow{display:flex;align-items:center;justify-content:center;gap:14px;overflow:hidden;padding:30px 0 10px}
+.scard{flex:none;position:relative;border-radius:20px;overflow:hidden;box-shadow:0 20px 44px -20px rgba(0,0,0,.55);transition:transform .3s,box-shadow .3s}
+.scard img{display:block;width:100%;height:100%;object-fit:cover}
+/* side cards */
+.scard.sm{width:140px;height:248px;opacity:.7}
+.scard.sm2{width:118px;height:210px;opacity:.45}
+/* center card — phone mockup */
+.scard.lg{width:210px;height:380px;opacity:1;border-radius:28px;padding:8px;background:linear-gradient(145deg,#d0d2d7,#8a8e96 40%,#5e6168 60%,#b5b8be);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 0 0 4px #131416,0 32px 64px -24px rgba(0,0,0,.8);overflow:visible}
+.scard.lg .ph-screen{border-radius:20px;overflow:hidden;width:100%;height:100%;position:relative}
+.scard.lg .ph-screen img{width:100%;height:100%;object-fit:cover;display:block}
+.scard.lg .ph-island{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:30%;height:16px;border-radius:12px;background:#000;z-index:2}
+.scard.lg .ph-btn{position:absolute;left:-3px;top:80px;width:3px;height:80px;border-radius:2px;background:linear-gradient(#5a5d62,#9a9da3 20%,#5a5d62 40%,transparent 40%,transparent 55%,#5a5d62 55%,#9a9da3 75%,#5a5d62);z-index:3}
+.scard.lg .ph-pwr{position:absolute;right:-3px;top:110px;width:3px;height:60px;border-radius:2px;background:#76787d;z-index:3}
 
 .get{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 .list{list-style:none;display:grid;gap:14px;margin-bottom:30px}
@@ -141,7 +141,8 @@ footer{padding:34px 0 46px;text-align:center;color:#8a7d74;font-size:12.5px;bord
   .sticky-cta.show{transform:none}
   .sticky-cta .btn{width:100%;padding:17px}
 }
-@media (max-width:540px){.grid4,.cats{grid-template-columns:1fr}.btn{padding:19px 30px}.story-phone{width:200px}.story-side{width:80px}}
+@media (max-width:700px){.scard.sm2{display:none}.scard.sm{width:100px;height:178px}.scard.lg{width:170px;height:308px}}
+@media (max-width:540px){.grid4,.cats{grid-template-columns:1fr}.btn{padding:19px 30px}.scard.sm{width:80px;height:142px}.scard.lg{width:148px;height:268px}}
 </style>
 </head>
 <body>
@@ -194,26 +195,25 @@ footer{padding:34px 0 46px;text-align:center;color:#8a7d74;font-size:12.5px;bord
 <section class="light" style="padding-top:0">
   <h2>Mira cómo pueden quedar tus historias</h2>
   <p class="sub">Olvídate de los textos sin gracia. Dale personalidad a cada publicación.</p>
-  <div class="story-stage" id="storyStage">
-    <div class="story-track-wrap">
-      <div class="story-side" id="storySideL" aria-hidden="true">
-        <img id="sideImgL" src="assets/st/s8.jpg" alt="">
-      </div>
-      <div class="story-phone" role="region" aria-label="Vista previa de historias">
-        <span class="sp-btns" aria-hidden="true"></span>
-        <span class="sp-pwr" aria-hidden="true"></span>
-        <div class="sp-screen">
-          <span class="sp-island" aria-hidden="true"></span>
-          <img id="phoneImg" src="assets/st/s1.jpg" alt="Historia con stickers" loading="eager">
-        </div>
-      </div>
-      <div class="story-side" id="storySideR" aria-hidden="true">
-        <img id="sideImgR" src="assets/st/s2.jpg" alt="">
+  <div class="srow" aria-label="Ejemplos de historias con stickers">
+    <div class="scard sm2" aria-hidden="true"><img src="assets/st/s7.jpg" alt=""></div>
+    <div class="scard sm" aria-hidden="true"><img src="assets/st/s8.jpg" alt=""></div>
+    <div class="scard sm" aria-hidden="true"><img src="assets/st/s1.jpg" alt=""></div>
+    <div class="scard sm" aria-hidden="true"><img src="assets/st/s2.jpg" alt=""></div>
+    <div class="scard lg" role="img" aria-label="Historia central con stickers">
+      <span class="ph-btn" aria-hidden="true"></span>
+      <span class="ph-pwr" aria-hidden="true"></span>
+      <div class="ph-screen">
+        <span class="ph-island" aria-hidden="true"></span>
+        <img src="assets/st/s4.jpg" alt="Historia con stickers — agenda abierta">
       </div>
     </div>
-    <div class="story-dots" id="storyDots" role="tablist" aria-label="Seleccionar historia"></div>
+    <div class="scard sm" aria-hidden="true"><img src="assets/st/s5.jpg" alt=""></div>
+    <div class="scard sm" aria-hidden="true"><img src="assets/st/s6.jpg" alt=""></div>
+    <div class="scard sm" aria-hidden="true"><img src="assets/st/s3.jpg" alt=""></div>
+    <div class="scard sm2" aria-hidden="true"><img src="assets/st/s7.jpg" alt=""></div>
   </div>
-  <div style="text-align:center;margin-top:4px"><a class="btn" href="#planes">Quiero transformar mis historias</a></div>
+  <div style="text-align:center;margin-top:18px"><a class="btn" href="#planes">Quiero transformar mis historias</a></div>
 </section>
 
 <section>
@@ -337,40 +337,6 @@ footer{padding:34px 0 46px;text-align:center;color:#8a7d74;font-size:12.5px;bord
 <div class="sticky-cta" id="sticky"><a class="btn" href="#planes">Quiero mis stickers</a></div>
 
 <script>
-/* === Story carousel === */
-(function(){
-  const imgs = ['assets/st/s1.jpg','assets/st/s2.jpg','assets/st/s3.jpg','assets/st/s4.jpg',
-                'assets/st/s5.jpg','assets/st/s6.jpg','assets/st/s7.jpg','assets/st/s8.jpg'];
-  const alts = ['Frases del día','Productividad','Día de envíos','Motivación','Belleza','Interacción','Fe y positividad','Amor propio'];
-  let cur = 0, timer;
-  const phone = document.getElementById('phoneImg');
-  const sideL = document.getElementById('sideImgL');
-  const sideR = document.getElementById('sideImgR');
-  const dotsWrap = document.getElementById('storyDots');
-
-  imgs.forEach((_,i)=>{ const b=document.createElement('button'); b.setAttribute('role','tab'); b.setAttribute('aria-label','Historia '+(i+1)); dotsWrap.appendChild(b); b.addEventListener('click',()=>goTo(i)); });
-
-  function goTo(n){
-    cur=(n+imgs.length)%imgs.length;
-    phone.src=imgs[cur]; phone.alt=alts[cur];
-    sideL.src=imgs[(cur-1+imgs.length)%imgs.length];
-    sideR.src=imgs[(cur+1)%imgs.length];
-    dotsWrap.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===cur));
-    clearInterval(timer); timer=setInterval(()=>goTo(cur+1),3200);
-  }
-
-  // swipe support
-  let sx=0,sy=0;
-  const stage=document.getElementById('storyStage');
-  stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-  stage.addEventListener('touchend',e=>{
-    const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
-    if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>40){goTo(cur+(dx<0?1:-1));}
-  },{passive:true});
-
-  goTo(0);
-})();
-
 /* === Troque aqui os links de checkout === */
 const CHECKOUT = {
   basico:  "#CHECKOUT_BASICO",
