@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu pedido – Pack de Stickers</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+<header class="ck-top">
+  <div class="ck-wrap ck-top-in">
+    <span class="ck-brand">Stickers<b>Pro</b></span>
+    <span class="ck-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pago 100% seguro</span>
+  </div>
+</header>
+<div class="ck-test" id="test-banner" hidden>Pedido de prueba: no hubo cobro real y no se entregan los enlaces.</div>
+
+<main class="ck-wrap">
+  <section class="ck-card ty" aria-live="polite">
+    <span class="ty-badge" id="badge">Consultando…</span>
+    <h1 id="heading">Estamos consultando tu pedido</h1>
+    <p id="message">Un momento, por favor.</p>
+
+    <div id="pay-box" hidden>
+      <p class="ty-amount">Monto exacto a pagar: <b id="amount"></b></p>
+      <img class="ty-barcode" id="barcode" alt="Código de barras para pagar en OXXO" hidden>
+      <dl class="ty-data" id="pay-data"></dl>
+      <ol class="ck-steps" id="pay-steps"></ol>
+      <p class="ty-help" id="pay-help"></p>
+    </div>
+
+    <div id="deliv-box" hidden>
+      <ul class="ty-deliv" id="deliveries"></ul>
+      <p class="ty-help" id="deliv-help"></p>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <button class="ty-btn ghost" id="refresh" type="button" hidden>Ya pagué, actualizar</button>
+      <button class="ty-btn ghost" id="simulate" type="button" hidden>Simular pago (prueba)</button>
+      <a class="ty-btn" id="retry" href="checkout.html" hidden>Volver al checkout</a>
+    </div>
+    <p class="ty-err" id="error" role="alert"></p>
+  </section>
+</main>
+<script src="gracias.js"></script>
+</body>
+</html>

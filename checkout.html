@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finalizar compra – Pack de Stickers</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="checkout.css">
+<script src="https://js.stripe.com/v3/" id="stripe-js" async></script>
+</head>
+<body>
+<header class="ck-top">
+  <div class="ck-wrap ck-top-in">
+    <span class="ck-brand">Stickers<b>Pro</b></span>
+    <span class="ck-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pago 100% seguro</span>
+  </div>
+</header>
+
+<div class="ck-test" id="test-banner" hidden>Modo de prueba: no se realizará ningún cobro real.</div>
+
+<main class="ck-wrap ck-grid">
+  <form class="ck-card ck-main" id="checkout-form" novalidate>
+    <h2 class="ck-h"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>DATOS PERSONALES</h2>
+    <div class="ck-fields">
+      <label class="ck-field"><span>Nombre completo</span>
+        <span class="ck-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><input name="name" autocomplete="name" placeholder="Sin abreviaturas" required minlength="3" maxlength="120"></span>
+        <small class="ck-err" data-for="name"></small></label>
+      <label class="ck-field"><span>Correo electrónico</span>
+        <span class="ck-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4 7.5"/></svg><input name="email" type="email" autocomplete="email" inputmode="email" placeholder="Tu correo principal" required maxlength="254"></span>
+        <small class="ck-err" data-for="email"></small></label>
+      <label class="ck-field"><span>Confirma tu correo</span>
+        <span class="ck-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4 7.5"/></svg><input name="emailConfirm" type="email" autocomplete="off" inputmode="email" placeholder="Repite tu correo" required maxlength="254"></span>
+        <small class="ck-err" data-for="emailConfirm"></small></label>
+      <label class="ck-field"><span>Celular (WhatsApp)</span>
+        <span class="ck-input"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><em class="ck-prefix">+52</em><input name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="10 dígitos" required maxlength="16"></span>
+        <small class="ck-err" data-for="phone"></small></label>
+    </div>
+
+    <hr class="ck-sep">
+
+    <h2 class="ck-h"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>PAGO</h2>
+    <div class="ck-methods" role="radiogroup" aria-label="Forma de pago">
+      <label class="ck-method" data-method="CARD"><input type="radio" name="method" value="CARD">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Tarjeta</span></label>
+      <label class="ck-method" data-method="SPEI"><input type="radio" name="method" value="SPEI">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10 12 3l10 7z"/></svg><span>SPEI</span></label>
+      <label class="ck-method" data-method="OXXO"><input type="radio" name="method" value="OXXO">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-1 11H4zM7 9V6a5 5 0 0 1 10 0v3"/></svg><span>OXXO</span></label>
+    </div>
+
+    <div class="ck-panel" id="panel-CARD" hidden>
+      <div id="card-element" class="ck-card-el"></div>
+      <p class="ck-note" id="card-status">Cargando el formulario seguro de tarjeta…</p>
+    </div>
+    <ol class="ck-steps" id="panel-SPEI" hidden>
+      <li><b>Genera tus datos de pago</b><span>Al hacer clic en “FINALIZAR PAGO” verás la CLABE y el monto exacto para transferir.</span></li>
+      <li><b>Transfiere desde tu banco</b><span>Abre la app de tu banco, elige transferencia SPEI y pega la CLABE generada.</span></li>
+      <li><b>¡Listo!</b><span>En cuanto se confirme tu pago, liberamos tu acceso en la pantalla y en tu correo.</span></li>
+    </ol>
+    <ol class="ck-steps" id="panel-OXXO" hidden>
+      <li><b>Genera tu ficha de pago</b><span>Al hacer clic en “FINALIZAR PAGO” verás tu referencia y código de barras.</span></li>
+      <li><b>Paga en cualquier OXXO</b><span>Muestra la referencia en caja y paga en efectivo el monto exacto. La tienda puede cobrar una comisión.</span></li>
+      <li><b>¡Listo!</b><span>Cuando OXXO confirme el pago (puede tardar unas horas), recibirás tu acceso por correo.</span></li>
+    </ol>
+
+    <section class="ck-bumps" id="bumps-section" hidden>
+      <h3 class="ck-bumps-h">¡APROVECHA Y LLÉVATE CON DESCUENTO!</h3>
+      <div id="bumps"></div>
+    </section>
+
+    <p class="ck-form-error" id="form-error" role="alert"></p>
+    <button class="ck-pay" id="pay-button" type="submit" disabled><span>FINALIZAR PAGO</span></button>
+    <p class="ck-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg>Pago seguro · Acceso inmediato · Garantía de 7 días</p>
+    <p class="ck-legal">Al hacer clic en “Finalizar pago” confirmo que mis datos son correctos y que soy mayor de edad o cuento con la autorización de un tutor legal. Los pagos con tarjeta se procesan con Stripe y los pagos SPEI/OXXO con XPag.</p>
+  </form>
+
+  <aside class="ck-side">
+    <div class="ck-card ck-summary">
+      <h2 class="ck-h"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"/></svg>RESUMEN DEL PEDIDO</h2>
+      <div class="ck-product">
+        <img src="assets/st2/story1.jpg" alt="" width="72" height="72">
+        <div>
+          <strong id="plan-name">Plan Premium</strong>
+          <p id="plan-desc"></p>
+          <span class="ck-stars" aria-label="4.9 de 5">★★★★★ <em>4.9/5</em></span>
+        </div>
+      </div>
+      <ul class="ck-lines" id="lines"></ul>
+      <div class="ck-total"><span>Total</span><b id="total">$109 MXN</b></div>
+      <p class="ck-once">Pago único · sin mensualidades</p>
+    </div>
+    <ul class="ck-trust">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg><span><b>Compra 100% segura</b>Tus datos están protegidos.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h8l-1 8 10-12h-8z"/></svg><span><b>Acceso inmediato</b>Recibes tus stickers al confirmar el pago.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg><span><b>Garantía de 7 días</b>Si no te gusta, te devolvemos tu dinero.</span></li>
+    </ul>
+  </aside>
+</main>
+
+<script src="checkout.js"></script>
+</body>
+</html>

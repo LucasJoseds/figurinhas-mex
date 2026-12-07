@@ -368,14 +368,16 @@ footer{padding:34px 0 46px;text-align:center;color:#8a7d74;font-size:12.5px;bord
   center(N,false); update();
 })();
 
-/* === Troque aqui os links de checkout === */
+/* === Links do checkout próprio === */
 const CHECKOUT = {
-  basico:  "#CHECKOUT_BASICO",
-  premium: "#CHECKOUT_PREMIUM"
+  basico:  "checkout.html?plan=basico",
+  premium: "checkout.html?plan=premium"
 };
+// Leva as UTMs da página de vendas para o checkout.
 document.querySelectorAll('[data-checkout]').forEach(a => {
-  const url = CHECKOUT[a.dataset.checkout];
-  a.href = url + (url.startsWith('http') ? location.search : '');
+  const url = new URL(CHECKOUT[a.dataset.checkout], location.href);
+  new URLSearchParams(location.search).forEach((v, k) => { if (!url.searchParams.has(k)) url.searchParams.set(k, v); });
+  a.href = url.pathname + url.search;
 });
 
 const sticky = document.getElementById('sticky'), planes = document.getElementById('planes');
