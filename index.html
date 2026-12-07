@@ -60,46 +60,16 @@ section{padding:80px 0}
 .card .ic{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#ffe6d6,#fff1cf);display:grid;place-items:center;margin-bottom:16px}
 .card h3{font-size:18px;margin-bottom:6px;font-weight:700}
 .card p{color:var(--muted);font-size:15px}
-/* ── Story carousel ── */
-.sc-wrap{position:relative;display:flex;justify-content:center;align-items:center;padding:36px 0 10px;gap:0;overflow:hidden}
-/* phone mockup — center */
-.sc-phone{flex:none;position:relative;width:230px;padding:9px;border-radius:46px;background:linear-gradient(145deg,#d2d4d9,#8a8e96 40%,#5e6168 60%,#b6b9be);box-shadow:inset 0 0 0 2px rgba(255,255,255,.32),inset 0 0 0 4px #131416,0 30px 60px -20px rgba(0,0,0,.8);z-index:4}
-.sc-phone .sc-btns{position:absolute;left:-3px;top:100px;width:3px;height:100px;border-radius:2px;background:linear-gradient(#5a5d62,#9a9da3 15%,#5a5d62 32%,transparent 32%,transparent 46%,#5a5d62 46%,#9a9da3 72%,#5a5d62)}
-.sc-phone .sc-pwr{position:absolute;right:-3px;top:140px;width:3px;height:68px;border-radius:2px;background:#76787d}
-.sc-screen{position:relative;aspect-ratio:9/19.5;border-radius:38px;overflow:hidden;background:#000}
-.sc-island{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:28%;height:18px;border-radius:14px;background:#000;z-index:3}
-/* the story image inside phone */
-.sc-screen > img.sc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
-/* Instagram UI overlay */
-.sc-ui{position:absolute;inset:0;z-index:2;pointer-events:none}
-.sc-bars{display:flex;gap:3px;padding:10px 10px 0}
-.sc-bar{flex:1;height:2px;border-radius:1px;background:rgba(255,255,255,.35)}
-.sc-bar.done{background:rgba(255,255,255,.9)}
-.sc-bar.active{background:rgba(255,255,255,.9)}
-.sc-header{display:flex;align-items:center;gap:7px;padding:7px 10px 0}
-.sc-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888);padding:2px}
-.sc-av-inner{width:100%;height:100%;border-radius:50%;background:#3a2e2a;border:1.5px solid #000;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff}
-.sc-name{font-size:11px;font-weight:600;color:#fff;flex:1}
-.sc-time{font-size:10px;color:rgba(255,255,255,.7)}
-.sc-controls{display:flex;gap:10px;align-items:center}
-.sc-ic{font-size:14px;color:#fff;line-height:1}
-.sc-send-bar{position:absolute;bottom:0;left:0;right:0;padding:0 10px 10px;display:flex;align-items:center;gap:8px}
-.sc-send-input{flex:1;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:6px 12px;font-size:10px;color:rgba(255,255,255,.7);background:transparent}
-.sc-send-ic{font-size:14px;color:rgba(255,255,255,.8)}
-/* side previews */
-.sc-side{flex:none;width:130px;height:230px;border-radius:16px;overflow:hidden;position:relative;cursor:pointer;transition:transform .25s,opacity .25s}
-.sc-side img{width:100%;height:100%;object-fit:cover;display:block}
-.sc-side.left{margin-right:-18px;z-index:3;transform:scale(.88) translateX(14px);opacity:.6;box-shadow:4px 0 20px rgba(0,0,0,.5)}
-.sc-side.right{margin-left:-18px;z-index:3;transform:scale(.88) translateX(-14px);opacity:.6;box-shadow:-4px 0 20px rgba(0,0,0,.5)}
-.sc-side:hover{opacity:.85}
-/* nav arrows */
-.sc-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.45);border:none;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
-.sc-arr:hover{background:rgba(0,0,0,.7)}
-.sc-arr.prev{left:12px}.sc-arr.next{right:12px}
-/* dots */
-.sc-dots{display:flex;justify-content:center;gap:6px;margin-top:18px}
-.sc-dot{width:7px;height:7px;border-radius:50%;background:rgba(60,40,30,.2);border:none;cursor:pointer;padding:0;transition:background .2s,transform .2s}
-.sc-dot.on{background:#ff6a3d;transform:scale(1.3)}
+/* ── Story carousel (igual referência) ── */
+.sc-sec{background:#f8fafc;color:#0f172a;overflow:hidden}
+.sc-sec h2{color:#0f172a}.sc-sec .sub{color:#475569;margin-bottom:24px}
+.sc{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding:32px calc(50% - 105px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sc::-webkit-scrollbar{display:none}
+.sc-card{flex:0 0 auto;min-width:210px;aspect-ratio:9/16;border-radius:16px;border:1px solid rgba(0,0,0,.05);position:relative;overflow:hidden;cursor:pointer;box-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);scroll-snap-align:center;transform:scale(.85);opacity:.5;transition:transform .35s,opacity .35s;background:#111 center/cover no-repeat}
+.sc-card.on{transform:scale(1.1);opacity:1}
+.sc-dots{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.sc-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:#cbd5e1;cursor:pointer;transition:all .3s}
+.sc-dots button.on{width:24px;background:#f43f5e}
 
 .get{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 .list{list-style:none;display:grid;gap:14px;margin-bottom:30px}
@@ -167,8 +137,6 @@ footer{padding:34px 0 46px;text-align:center;color:#8a7d74;font-size:12.5px;bord
   .sticky-cta.show{transform:none}
   .sticky-cta .btn{width:100%;padding:17px}
 }
-@media (max-width:700px){.sc-phone{width:200px}.sc-side{width:100px;height:178px}.sc-arr{display:none}}
-@media (max-width:480px){.sc-phone{width:170px}.sc-side{width:76px;height:136px}}
 </style>
 </head>
 <body>
@@ -218,49 +186,14 @@ footer{padding:34px 0 46px;text-align:center;color:#8a7d74;font-size:12.5px;bord
   </div>
 </section>
 
-<section class="light" style="padding-top:0">
-  <h2>Mira cómo pueden quedar tus historias</h2>
-  <p class="sub">Olvídate de los textos sin gracia. Dale personalidad a cada publicación.</p>
-
-  <div class="sc-wrap" id="scWrap">
-    <!-- left preview -->
-    <div class="sc-side left" id="scLeft" aria-hidden="true"><img id="scLeftImg" src="assets/st/s8.jpg" alt=""></div>
-
-    <!-- center phone -->
-    <div class="sc-phone">
-      <span class="sc-btns" aria-hidden="true"></span>
-      <span class="sc-pwr"  aria-hidden="true"></span>
-      <div class="sc-screen">
-        <span class="sc-island" aria-hidden="true"></span>
-        <img class="sc-img" id="scMainImg" src="assets/st/s1.jpg" alt="Historia con stickers">
-        <!-- Instagram UI overlay -->
-        <div class="sc-ui" aria-hidden="true">
-          <div class="sc-bars" id="scBars"></div>
-          <div class="sc-header">
-            <div class="sc-av"><div class="sc-av-inner">S</div></div>
-            <span class="sc-name">@stickerspro.mx</span>
-            <span class="sc-time">2h</span>
-            <div class="sc-controls"><span class="sc-ic">⏸</span><span class="sc-ic">···</span></div>
-          </div>
-          <div class="sc-send-bar">
-            <div class="sc-send-input">Enviar mensaje...</div>
-            <span class="sc-send-ic">♡</span>
-            <span class="sc-send-ic">➤</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- right preview -->
-    <div class="sc-side right" id="scRight" aria-hidden="true"><img id="scRightImg" src="assets/st/s2.jpg" alt=""></div>
-
-    <!-- arrows -->
-    <button class="sc-arr prev" id="scPrev" aria-label="Historia anterior">‹</button>
-    <button class="sc-arr next" id="scNext" aria-label="Historia siguiente">›</button>
+<section class="sc-sec">
+  <div class="wrap">
+    <h2>Mira cómo pueden quedar tus historias</h2>
+    <p class="sub">Olvídate de los textos sin gracia. Dale personalidad a cada publicación.</p>
   </div>
-
+  <div class="sc" id="sc" aria-label="Ejemplos de historias con stickers"></div>
   <div class="sc-dots" id="scDots"></div>
-  <div style="text-align:center;margin-top:28px"><a class="btn" href="#planes">Quiero transformar mis historias</a></div>
+  <div style="text-align:center;margin-top:43px"><a class="btn" href="#planes">Quiero transformar mis historias</a></div>
 </section>
 
 <section>
@@ -384,61 +317,46 @@ footer{padding:34px 0 46px;text-align:center;color:#8a7d74;font-size:12.5px;bord
 <div class="sticky-cta" id="sticky"><a class="btn" href="#planes">Quiero mis stickers</a></div>
 
 <script>
-/* === Story carousel === */
+/* === Story carousel (loop infinito, igual referência) === */
 (function(){
-  const SRC=['assets/st/s1.jpg','assets/st/s2.jpg','assets/st/s3.jpg','assets/st/s4.jpg',
-             'assets/st/s5.jpg','assets/st/s6.jpg','assets/st/s7.jpg','assets/st/s8.jpg'];
-  const N=SRC.length;
-  let cur=0,timer;
-
-  const mainImg=document.getElementById('scMainImg');
-  const leftImg=document.getElementById('scLeftImg');
-  const rightImg=document.getElementById('scRightImg');
-  const dotsEl=document.getElementById('scDots');
-  const barsEl=document.getElementById('scBars');
-  const leftCard=document.getElementById('scLeft');
-  const rightCard=document.getElementById('scRight');
-
-  // build dots & bars
-  SRC.forEach((_,i)=>{
-    const d=document.createElement('button');
-    d.className='sc-dot'; d.setAttribute('aria-label','Historia '+(i+1));
-    d.onclick=()=>go(i); dotsEl.appendChild(d);
-    const b=document.createElement('div');
-    b.className='sc-bar'; barsEl.appendChild(b);
-  });
-
-  function go(n){
-    cur=(n+N)%N;
-    mainImg.src=SRC[cur];
-    leftImg.src=SRC[(cur-1+N)%N];
-    rightImg.src=SRC[(cur+1)%N];
-    // dots
-    dotsEl.querySelectorAll('.sc-dot').forEach((d,i)=>d.classList.toggle('on',i===cur));
-    // bars
-    barsEl.querySelectorAll('.sc-bar').forEach((b,i)=>{
-      b.classList.toggle('done',i<cur);
-      b.classList.toggle('active',i===cur);
-      b.style.background=i<cur?'rgba(255,255,255,.9)':i===cur?'rgba(255,255,255,.9)':'rgba(255,255,255,.35)';
-    });
-    clearInterval(timer); timer=setInterval(()=>go(cur+1),3400);
+  const N=9, sc=document.getElementById('sc'), dots=document.getElementById('scDots');
+  const cards=[];
+  for(let k=0;k<N*3;k++){
+    const c=document.createElement('div'); c.className='sc-card';
+    c.style.backgroundImage='url(assets/st2/story'+(k%N+1)+'.jpg)';
+    c.setAttribute('role','img'); c.setAttribute('aria-label','Historia de ejemplo '+(k%N+1));
+    c.addEventListener('click',()=>center(k,true)); sc.appendChild(c); cards.push(c);
   }
-
-  document.getElementById('scPrev').onclick=()=>go(cur-1);
-  document.getElementById('scNext').onclick=()=>go(cur+1);
-  leftCard.onclick=()=>go(cur-1);
-  rightCard.onclick=()=>go(cur+1);
-
-  // swipe
-  let sx=0;
-  const wrap=document.getElementById('scWrap');
-  wrap.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
-  wrap.addEventListener('touchend',e=>{
-    const dx=e.changedTouches[0].clientX-sx;
-    if(Math.abs(dx)>40) go(cur+(dx<0?1:-1));
+  for(let i=0;i<N;i++){const b=document.createElement('button');b.setAttribute('aria-label','Historia '+(i+1));b.onclick=()=>center(N+i,true);dots.appendChild(b);}
+  const step=()=>cards[1].offsetLeft-cards[0].offsetLeft;
+  function center(k,smooth){
+    const c=cards[k]; const left=c.offsetLeft+c.offsetWidth/2-sc.clientWidth/2;
+    sc.scrollTo({left,behavior:smooth?'smooth':'auto'});
+  }
+  let active=-1;
+  function update(){
+    const mid=sc.scrollLeft+sc.clientWidth/2; let best=0,bd=1e9;
+    cards.forEach((c,k)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid); if(d<bd){bd=d;best=k;}});
+    if(best!==active){
+      if(active>=0) cards[active].classList.remove('on');
+      cards[best].classList.add('on'); active=best;
+      [...dots.children].forEach((b,i)=>b.classList.toggle('on',i===best%N));
+    }
+  }
+  let t;
+  sc.addEventListener('scroll',()=>{
+    requestAnimationFrame(update);
+    clearTimeout(t);
+    t=setTimeout(()=>{ // reposiciona no conjunto do meio para o loop infinito
+      if(active<N||active>=N*2){
+        const shift=(active<N?N:-N)*step();
+        sc.style.scrollSnapType='none'; sc.scrollLeft+=shift; void sc.offsetWidth; sc.style.scrollSnapType='';
+        update();
+      }
+    },140);
   },{passive:true});
-
-  go(0);
+  addEventListener('resize',()=>center(active>=0?active:N,false));
+  center(N,false); update();
 })();
 
 /* === Troque aqui os links de checkout === */
