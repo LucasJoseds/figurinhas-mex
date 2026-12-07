@@ -29,14 +29,16 @@ function body(req, limit = 8192) {
 
 function bearer(req) { return String(req.headers.authorization || '').replace(/^Bearer /, ''); }
 
-// Dados do comprador. Telefone: 10 dígitos do México, com ou sem +52.
+// Dados do comprador: nome e email. Telefone opcional (10 dígitos do México).
 function customer(raw) {
   const name = String(raw.name || '').trim().replace(/\s+/g, ' ');
   if (name.length < 3 || name.length > 120) throw Error('name');
   const email = String(raw.email || '').trim();
   if (email.length > 254 || !/^\S+@[^\s@]+\.[^\s@]+$/.test(email)) throw Error('email');
   if (raw.emailConfirm !== undefined && String(raw.emailConfirm).trim().toLowerCase() !== email.toLowerCase()) throw Error('email_confirm');
+  // Telefone é opcional (o checkout atual não pede).
   let phone = String(raw.phone || '').replace(/\D/g, '');
+  if (!phone) return { name, email, phone: '' };
   if (phone.length === 12 && phone.startsWith('52')) phone = phone.slice(2);
   if (phone.length === 13 && phone.startsWith('521')) phone = phone.slice(3);
   if (!/^\d{10}$/.test(phone)) throw Error('phone');

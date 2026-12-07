@@ -23,6 +23,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .ck-input:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,90,54,.12)}
 .ck-field.bad .ck-input{border-color:#d64545}
 .ck-prefix{font-style:normal;font-weight:600;font-size:15px;color:var(--muted);border-right:1px solid var(--line);padding-right:8px}
+.ck-hint{display:block;font-size:12.5px;color:var(--muted);margin-top:6px}
 .ck-err{display:block;color:#c03535;font-size:12.5px;min-height:0;margin-top:5px}
 .ck-err:empty{display:none}
 .ck-sep{border:0;border-top:1px solid var(--line);margin:26px 0}

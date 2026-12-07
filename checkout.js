@@ -151,7 +151,7 @@
         },
         fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap' }],
       });
-      card.element = card.elements.create('payment', { layout: 'tabs', fields: { billingDetails: { name: 'never', email: 'never', phone: 'never' } } });
+      card.element = card.elements.create('payment', { layout: 'tabs', fields: { billingDetails: { name: 'never', email: 'never' } } });
       card.element.on('ready', () => { card.ready = true; cardStatus.textContent = 'Tus datos de tarjeta se procesan de forma segura con Stripe.'; updateButton(); });
       card.element.on('change', e => { card.complete = e.complete === true; updateButton(); });
       card.element.on('loaderror', () => { cardStatus.textContent = 'No pudimos cargar el formulario de tarjeta. Actualiza la página o usa SPEI/OXXO.'; });
@@ -172,23 +172,18 @@
     const v = {
       name: form.elements.name.value.trim().replace(/\s+/g, ' '),
       email: form.elements.email.value.trim(),
-      emailConfirm: form.elements.emailConfirm.value.trim(),
-      phone: form.elements.phone.value.replace(/\D/g, ''),
     };
-    if (v.phone.length === 12 && v.phone.startsWith('52')) v.phone = v.phone.slice(2);
     let ok = true;
     const set = (k, msg) => { fieldError(k, msg); if (msg) ok = false; };
     set('name', v.name.length >= 3 ? '' : 'Escribe tu nombre completo.');
-    set('email', /^\S+@[^\s@]+\.[^\s@]+$/.test(v.email) ? '' : 'Escribe un correo válido.');
-    set('emailConfirm', v.emailConfirm && v.emailConfirm.toLowerCase() === v.email.toLowerCase() ? '' : 'Los correos no coinciden.');
-    set('phone', /^\d{10}$/.test(v.phone) ? '' : 'Escribe tu celular de 10 dígitos.');
+    set('email', /^\S+@[^\s@]+\.[^\s@]+$/.test(v.email) ? '' : 'Escribe un correo válido para recibir tus stickers.');
     if (!ok) form.querySelector('.ck-field.bad input')?.focus();
     return ok ? v : null;
   }
-  ['name', 'email', 'emailConfirm', 'phone'].forEach(n => form.elements[n].addEventListener('input', () => fieldError(n, '')));
+  ['name', 'email'].forEach(n => form.elements[n].addEventListener('input', () => fieldError(n, '')));
 
   const MESSAGES = {
-    name: 'Revisa tu nombre.', email: 'Revisa tu correo.', email_confirm: 'Los correos no coinciden.', phone: 'Revisa tu número de celular.',
+    name: 'Revisa tu nombre.', email: 'Revisa tu correo.',
     rate_limited: 'Hiciste varios intentos seguidos. Espera unos minutos e inténtalo de nuevo.',
     not_configured: 'Esta forma de pago no está disponible en este momento. Elige otra.',
   };
@@ -223,7 +218,7 @@
           clientSecret: data.clientSecret,
           confirmParams: {
             return_url: location.origin + '/gracias.html',
-            payment_method_data: { billing_details: { name: person.name, email: person.email, phone: '+52' + person.phone } },
+            payment_method_data: { billing_details: { name: person.name, email: person.email } },
           },
           redirect: 'if_required',
         });

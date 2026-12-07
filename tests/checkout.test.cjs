@@ -60,6 +60,8 @@ test('dados do comprador: telefone do México, email e confirmação', () => {
   assert.equal(http.customer({ name: 'Ana López', email: 'a@b.mx', phone: '55 1234 5678' }).phone, '+525512345678');
   assert.equal(http.customer({ name: 'Ana López', email: 'a@b.mx', phone: '+52 1 55 1234 5678' }).phone, '+525512345678');
   assert.throws(() => http.customer({ name: 'Ana López', email: 'a@b.mx', phone: '1234' }), /phone/);
+  assert.equal(http.customer({ name: 'Ana López', email: 'a@b.mx' }).phone, '', 'telefone é opcional');
+  assert.throws(() => http.customer({ name: 'Ana López', email: 'sem-arroba' }), /email/);
   assert.throws(() => http.customer({ name: 'Ana López', email: 'a@b.mx', emailConfirm: 'x@b.mx', phone: '5512345678' }), /email_confirm/);
   assert.throws(() => http.customer({ name: 'A', email: 'a@b.mx', phone: '5512345678' }), /name/);
 });
@@ -180,7 +182,7 @@ function mockReqRes(payload, headers = {}) {
 }
 
 test('API: recusa outra origem e ignora preço enviado pelo navegador', async () => {
-  const payload = { name: 'Ana López', email: 'ana@example.com', emailConfirm: 'ana@example.com', phone: '5512345678', cart: { plan: 'basico', bumps: [], amount: 1 }, method: 'SPEI', attempt: '11111111-1111-4111-8111-111111111111', amount: 1 };
+  const payload = { name: 'Ana López', email: 'ana@example.com', cart: { plan: 'basico', bumps: [], amount: 1 }, method: 'SPEI', attempt: '11111111-1111-4111-8111-111111111111', amount: 1 };
   const a = mockReqRes(payload, { origin: 'https://evil.com' });
   await createOrder(a.req, a.res);
   assert.equal(a.res.statusCode, 403);
