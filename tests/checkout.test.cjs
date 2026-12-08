@@ -133,7 +133,7 @@ test('cartão: PaymentIntent com valor do servidor, webhook confirma e reembolso
   const cap = {};
   const withIntent = await stripe.intent(order, fakeStripe(cap));
   assert.equal(cap.params.amount, 13800);
-  assert.deepEqual(cap.params.payment_method_types, ['card']);
+  assert.deepEqual(cap.params.automatic_payment_methods, { enabled: true, allow_redirects: 'never' });
   assert.equal(cap.opts.idempotencyKey, 'stickers-pi-' + order.id);
   assert.equal(withIntent.stripeClientSecret, 'pi_123_secret_abc');
   const pi = { id: 'pi_123', object: 'payment_intent', livemode: true, currency: 'mxn', amount: 13800, status: 'succeeded', metadata: { project: 'stickers-pro-mx', order_id: order.id } };

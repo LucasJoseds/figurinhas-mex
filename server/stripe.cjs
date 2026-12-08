@@ -31,7 +31,8 @@ function parameters(order) {
   return {
     amount: order.amount * 100,
     currency: 'mxn',
-    payment_method_types: ['card'],
+    // API atual da Stripe: métodos vêm do painel; sem redirecionamento (só cartão no formulário).
+    automatic_payment_methods: { enabled: true, allow_redirects: 'never' },
     description: 'Pack de Stickers – ' + order.lines.map(l => l.name).join(' + ').slice(0, 300),
     receipt_email: order.email,
     metadata: { project: 'stickers-pro-mx', order_id: order.id, plan: order.plan, bumps: (order.bumps || []).join(','), ...order.attribution },
