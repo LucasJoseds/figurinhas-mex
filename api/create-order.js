@@ -47,13 +47,16 @@ module.exports = async (req, res) => {
     if (card && !['paid', 'refunded', 'disputed'].includes(order.status)) {
       try { order = await stripe.intent(order); }
       catch (error) {
+        console.error('stripe_intent_failed', error.type || '', error.code || '', error.message);
         order = await orders.change(id, current => ({ ...current, status: 'creation_failed' }));
+        if (input.test) return http.json(res, 502, { error: 'payment_unavailable', detail: String(error.code || error.message).slice(0, 200), order: orders.view(order), access });
         return http.json(res, error.message === 'not_configured' ? 503 : 502, { error: 'payment_unavailable', order: orders.view(order), access });
       }
       return http.json(res, 200, { order: orders.view(order), access, clientSecret: order.stripeClientSecret });
     }
     return http.json(res, 200, { order: orders.view(order), access });
   } catch (error) {
+    console.error('create_order_failed', error.code || '', error.message);
     const code = ['rate_limited', 'not_configured'].includes(error.message) ? error.message : 'payment_unavailable';
     return http.json(res, code === 'rate_limited' ? 429 : 503, { error: code });
   }
