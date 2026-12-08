@@ -125,7 +125,7 @@
   function syncSticky() {
     const sticky = document.getElementById('sticky-pay');
     if (!sticky) return;
-    sticky.querySelector('.sp-total').textContent = config ? money(cart().total) + ' MXN' : '';
+    sticky.querySelector('.sp-total').textContent = config ? money(cart().total) : '';
     sticky.querySelector('button span').textContent = busy ? 'PROCESANDO…' : 'FINALIZAR PAGO';
   }
   if (sticky) {
