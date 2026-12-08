@@ -13,7 +13,7 @@ function credentials(test) {
   return c;
 }
 function ready(test) {
-  const base = !!(process.env.ORDER_ACCESS_SECRET && process.env.BLOB_READ_WRITE_TOKEN);
+  const base = !!(process.env.ORDER_ACCESS_SECRET && orders.storageReady());
   return test ? base : base && !!(process.env.XPAG_CLIENT_ID && process.env.XPAG_CLIENT_SECRET);
 }
 

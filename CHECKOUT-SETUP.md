@@ -11,7 +11,7 @@ Plano Básico $69 · Premium $109 · 6 bumps ($19–$35) · combo "todas" $69.
 
 Obrigatórias para qualquer pagamento:
 - `ORDER_ACCESS_SECRET` – texto aleatório longo (ex.: `openssl rand -hex 32`).
-- `BLOB_READ_WRITE_TOKEN` – criado ao conectar um **Blob store privado** ao projeto (Storage → Blob).
+- `BLOB_STORE_ID` – criado ao conectar um **Blob store privado** ao projeto (Storage → Blob); a autenticação é por OIDC. Stores antigos com `BLOB_READ_WRITE_TOKEN` também funcionam.
 
 Cartão (Stripe):
 - `STRIPE_SECRET_KEY` (ou `STRIPE_RESTRICTED_KEY` com escrita em PaymentIntents)

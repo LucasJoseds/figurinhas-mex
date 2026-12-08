@@ -14,7 +14,7 @@ function settings(test) {
   const mode = test ? 'test' : 'live';
   const available = new RegExp('^(rk|sk)_' + mode + '_').test(key)
     && publishable.startsWith('pk_' + mode + '_')
-    && !!(webhook && process.env.ORDER_ACCESS_SECRET && process.env.BLOB_READ_WRITE_TOKEN);
+    && !!(webhook && process.env.ORDER_ACCESS_SECRET && orders.storageReady());
   return { available, key, publishable, webhook };
 }
 function publicSettings(test) {

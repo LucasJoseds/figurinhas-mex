@@ -2,6 +2,8 @@
 // Pedidos guardados no Vercel Blob privado. Cada pedido tem um token HMAC que
 // só o comprador recebe; sem ele não dá para ler o pedido nem os links.
 const { createHmac, timingSafeEqual } = require('node:crypto');
+// Blob: OIDC (BLOB_STORE_ID, padrão atual da Vercel) ou token estático antigo.
+function storageReady() { return !!(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN); }
 const { get, put, BlobPreconditionFailedError, BlobAlreadyExistsError } = require('@vercel/blob');
 const catalog = require('./catalog.cjs');
 
@@ -99,4 +101,4 @@ function view(order) {
   };
 }
 
-module.exports = { digest, idFor, tokenFor, validId, authorized, read, insert, change, linkIntent, orderForIntent, rateLimit, view };
+module.exports = { storageReady, digest, idFor, tokenFor, validId, authorized, read, insert, change, linkIntent, orderForIntent, rateLimit, view };
