@@ -111,3 +111,15 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   .ty{padding:22px 16px;margin-top:14px}
   .ty-deliv li{flex-direction:column;align-items:flex-start}
 }
+
+/* barra fixa de pagamento */
+.ck-sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -10px 30px -12px rgba(36,28,24,.35);transform:translateY(110%);transition:transform .25s}
+.ck-sticky.show{transform:none}
+.ck-sticky .sp-info{display:flex;flex-direction:column;line-height:1.1;white-space:nowrap}.ck-sticky small{font-size:12px;color:var(--muted)}.ck-sticky b{font-size:18px;font-weight:900}
+.ck-sticky button{flex:1;height:52px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font:inherit;font-size:16px;font-weight:800;letter-spacing:.03em;cursor:pointer}
+@media (min-width:861px){.ck-sticky{left:50%;right:auto;width:560px;transform:translate(-50%,110%);border-radius:18px 18px 0 0}.ck-sticky.show{transform:translate(-50%,0)}}
+/* ofertas mais compactas */
+.ck-bump{padding:12px 14px;margin-bottom:10px;gap:4px 12px}
+.ck-bump h4{font-size:14.5px}
+.ck-bump p{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ck-bump button{padding:9px 14px}

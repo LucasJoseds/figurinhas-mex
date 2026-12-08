@@ -64,6 +64,7 @@
     });
     document.getElementById('total').textContent = money(c.total);
     if (card.elements) card.elements.update({ amount: c.total * 100 });
+    syncSticky();
   }
 
   function renderBumps() {
@@ -119,10 +120,33 @@
     ['CARD', 'SPEI', 'OXXO'].forEach(k => { document.getElementById('panel-' + k).hidden = k !== m; });
     updateButton();
   }
+  // Barra fixa: aparece enquanto o botão real ainda está abaixo da tela (ex.: rolando as ofertas).
+  const sticky = document.getElementById('sticky-pay');
+  function syncSticky() {
+    const sticky = document.getElementById('sticky-pay');
+    if (!sticky) return;
+    sticky.querySelector('.sp-total').textContent = config ? money(cart().total) + ' MXN' : '';
+    sticky.querySelector('button span').textContent = busy ? 'PROCESANDO…' : 'FINALIZAR PAGO';
+  }
+  if (sticky) {
+    new IntersectionObserver(([e]) => {
+      const below = !e.isIntersecting && e.boundingClientRect.top > 0;
+      sticky.classList.toggle('show', below && window.scrollY > 200);
+    }).observe(payButton);
+    sticky.querySelector('button').addEventListener('click', () => {
+      if (busy) return;
+      if (!payButton.disabled) { form.requestSubmit(payButton); return; }
+      const person = validate(); if (!person) return;
+      const m = method();
+      formError.textContent = !m ? 'Elige una forma de pago.' : (m === 'CARD' ? 'Completa los datos de tu tarjeta.' : '');
+      document.querySelector('.ck-methods').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
   function updateButton() {
     const m = method();
     payButton.disabled = busy || !config || !m || (m === 'CARD' && (!card.ready || !card.complete));
     payButton.querySelector('span').textContent = busy ? 'PROCESANDO…' : 'FINALIZAR PAGO';
+    syncSticky();
   }
   form.addEventListener('change', e => {
     if (e.target.name === 'method') { formError.textContent = ''; renderMethods(); if (method() === 'CARD') prepareCard(); }
@@ -151,7 +175,7 @@
         },
         fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap' }],
       });
-      card.element = card.elements.create('payment', { layout: 'tabs', fields: { billingDetails: { name: 'never', email: 'never' } } });
+      card.element = card.elements.create('payment', { layout: 'tabs', fields: { billingDetails: { name: 'never', email: 'never', address: 'never' } } });
       card.element.on('ready', () => { card.ready = true; cardStatus.textContent = 'Tus datos de tarjeta se procesan de forma segura con Stripe.'; updateButton(); });
       card.element.on('change', e => { card.complete = e.complete === true; updateButton(); });
       card.element.on('loaderror', () => { cardStatus.textContent = 'No pudimos cargar el formulario de tarjeta. Actualiza la página o usa SPEI/OXXO.'; });
@@ -218,7 +242,7 @@
           clientSecret: data.clientSecret,
           confirmParams: {
             return_url: location.origin + '/gracias.html',
-            payment_method_data: { billing_details: { name: person.name, email: person.email } },
+            payment_method_data: { billing_details: { name: person.name, email: person.email, address: { country: 'MX', postal_code: '', state: '', city: '', line1: '', line2: '' } } },
           },
           redirect: 'if_required',
         });
