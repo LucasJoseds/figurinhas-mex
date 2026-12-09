@@ -49,7 +49,12 @@ async function sync(order, fetcher = fetch) {
       body: JSON.stringify(payload(order, status)),
       signal: AbortSignal.timeout(8000),
     });
-    if (!r.ok) { console.warn('utmify_failed', r.status, (await r.text().catch(() => '')).slice(0, 300)); return order; }
+    if (!r.ok) {
+      const detail = r.status + ' ' + (await r.text().catch(() => '')).slice(0, 300);
+      console.warn('utmify_failed', detail);
+      if (order.test && order.id) return await orders.change(order.id, current => ({ ...current, utmifyError: status + ': ' + detail })).catch(() => order);
+      return order;
+    }
     return await orders.change(order.id, current => (current.utmify?.[status] ? null : { ...current, utmify: { ...(current.utmify || {}), [status]: new Date().toISOString() } }));
   } catch (error) {
     console.warn('utmify_error', error.message);

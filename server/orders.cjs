@@ -93,6 +93,7 @@ function view(order) {
     lines: order.lines,
     plan: order.plan,
     test: order.test,
+    ...(order.test ? { utmify: order.utmify || {}, utmifyError: order.utmifyError || null } : {}),
     name: order.name,
     email: order.email,
     instructions: order.status === 'pending' ? (order.instructions || {}) : {},
