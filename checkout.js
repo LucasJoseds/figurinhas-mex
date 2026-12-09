@@ -167,7 +167,7 @@
       await stripeLoaded();
       card.stripe = window.Stripe(config.stripe.publishableKey, { locale: 'es' });
       card.elements = card.stripe.elements({
-        mode: 'payment', amount: cart().total * 100, currency: 'mxn', paymentMethodTypes: ['card'],
+        mode: 'payment', amount: cart().total * 100, currency: 'mxn',
         appearance: {
           theme: 'stripe',
           variables: { colorPrimary: '#ff5a36', colorText: '#241c18', colorDanger: '#c03535', fontFamily: 'Inter, system-ui, sans-serif', borderRadius: '12px', fontSizeBase: '15px' },
