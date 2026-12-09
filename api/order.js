@@ -27,6 +27,7 @@ module.exports = async (req, res) => {
         } catch { console.warn('order_refresh_unavailable'); }
       }
     }
+    order = await require('../server/utmify.cjs').sync(order);
     if (order.status === 'paid' && !order.emailSentAt) order = await fulfill.send(order, http.origin(req) || '');
     return http.json(res, 200, { order: orders.view(order) });
   } catch {

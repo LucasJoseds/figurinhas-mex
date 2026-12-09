@@ -29,6 +29,7 @@ Links de entrega (um por produto; só aparecem para quem pagou):
 - `DELIVERY_URL_FILTROS`, `DELIVERY_URL_VIDEOS`, `DELIVERY_URL_GUIONES`, `DELIVERY_URL_CANVA`, `DELIVERY_URL_CALENDARIO`, `DELIVERY_URL_METODO`
 
 Email de acesso (opcional, recomendado):
+- `UTMIFY_API_TOKEN` – credencial de API da UTMify (Integrações → Webhooks → Credenciais de API). Envia as vendas (SPEI/OXXO gerado, pago, reembolsado, chargeback) para o dashboard.
 - `RESEND_API_KEY`, `EMAIL_FROM` (ex.: `Stickers Pro <acceso@seudominio.com>`, domínio verificado no Resend), `EMAIL_REPLY_TO` (opcional).
 
 Sem as variáveis de um método, ele aparece desativado no checkout.

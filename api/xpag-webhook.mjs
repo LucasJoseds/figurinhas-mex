@@ -1,6 +1,7 @@
 import orders from '../server/orders.cjs';
 import xpag from '../server/xpag.cjs';
 import fulfill from '../server/fulfill.cjs';
+import utmify from '../server/utmify.cjs';
 
 function json(status, body) { return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } }); }
 
@@ -25,7 +26,8 @@ export default {
       if (found.data.test !== test || (test && data.sandbox !== true) || (!test && data.sandbox === true)) return json(400, { error: 'environment' });
       if (!found.data.transaction) return json(503, { error: 'retry' });
       if (!xpag.matches(found.data, data)) return json(400, { error: 'payment_mismatch' });
-      const order = sandboxLookup ? await xpag.reconcile(found.data) : await xpag.apply(found.data.id, data);
+      let order = sandboxLookup ? await xpag.reconcile(found.data) : await xpag.apply(found.data.id, data);
+      order = await utmify.sync(order);
       if (order?.status === 'paid') await fulfill.send(order, url.origin);
       return json(200, { received: true });
     } catch (error) {

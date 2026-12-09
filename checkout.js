@@ -231,7 +231,7 @@
     if (!m) { formError.textContent = 'Elige una forma de pago.'; return; }
     busy = true; renderMethods();
     try {
-      if (window.fbq) try { window.fbq('track', 'InitiateCheckout', { value: cart().total, currency: 'MXN' }); } catch {}
+      if (window.fbq && !testMode) try { window.fbq('track', 'AddPaymentInfo', { value: cart().total, currency: 'MXN', payment_type: m }); } catch {}
       if (m === 'CARD') {
         const submitted = await card.elements.submit();
         if (submitted.error) { formError.textContent = submitted.error.message || 'Revisa los datos de tu tarjeta.'; return; }
@@ -264,12 +264,22 @@
   window.addEventListener('pageshow', () => { busy = false; if (config) renderMethods(); });
 
   // ---------- início ----------
+  // InitiateCheckout: uma vez por sessão, ao abrir o checkout (não dispara no modo de teste).
+  function trackInitiate() {
+    if (testMode || !window.fbq || !config) return;
+    try {
+      const key = 'sp-ic-' + planKey;
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+      window.fbq('track', 'InitiateCheckout', { value: cart().total, currency: 'MXN', content_name: config.catalog.plans[planKey]?.name, num_items: 1 });
+    } catch {}
+  }
   fetch('/api/config' + (testMode ? '?environment=test' : ''))
     .then(r => { if (!r.ok) throw Error(); return r.json(); })
     .then(value => {
       config = value;
       document.getElementById('bumps-section').hidden = false;
-      renderBumps(); renderSummary();
+      renderBumps(); renderSummary(); trackInitiate();
       const first = ['CARD', 'SPEI', 'OXXO'].find(k => config.methods[k]);
       if (first) form.querySelector('input[value="' + first + '"]').checked = true;
       else formError.textContent = 'Los pagos no están disponibles en este momento. Inténtalo más tarde.';

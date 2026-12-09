@@ -66,7 +66,16 @@
           ? 'También te enviamos estos enlaces a ' + o.email + '. Si no lo ves, revisa la carpeta de spam o promociones.'
           : 'Guarda esta página o los enlaces: puedes volver a abrirla desde este mismo navegador.';
         $('deliv-box').hidden = false;
-        if (!tracked && window.fbq) { tracked = true; try { window.fbq('track', 'Purchase', { value: o.amount, currency: 'MXN' }); } catch {} }
+        if (!tracked && window.fbq && !o.test) {
+          tracked = true;
+          // Uma vez por pedido (mesmo recarregando a página); eventID = id do pedido para deduplicar.
+          try {
+            if (!localStorage.getItem('sp-px-' + o.id)) {
+              localStorage.setItem('sp-px-' + o.id, '1');
+              window.fbq('track', 'Purchase', { value: o.amount, currency: 'MXN', content_type: 'product', contents: (o.lines || []).map(l => ({ id: l.key, quantity: 1, item_price: l.amount })) }, { eventID: o.id });
+            }
+          } catch {}
+        }
       }
     } else if (o.status === 'pending' && o.method !== 'CARD' && (o.instructions?.clabe || o.instructions?.reference || o.instructions?.barcode)) {
       const i = o.instructions, oxxo = o.method === 'OXXO';

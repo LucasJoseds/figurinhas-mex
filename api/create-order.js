@@ -3,6 +3,7 @@ const catalog = require('../server/catalog.cjs');
 const orders = require('../server/orders.cjs');
 const stripe = require('../server/stripe.cjs');
 const xpag = require('../server/xpag.cjs');
+const utmify = require('../server/utmify.cjs');
 
 const ERRORS = ['name', 'email', 'email_confirm', 'phone', 'invalid'];
 
@@ -35,10 +36,10 @@ module.exports = async (req, res) => {
         id, name: input.name, email: input.email, phone: input.phone,
         plan: input.cart.plan, bumps: input.cart.bumps, lines: input.cart.lines, amount: input.cart.total,
         currency: 'MXN', method: input.method, test: input.test, status: 'creating',
-        createdAt: new Date().toISOString(), attribution: input.attribution,
+        createdAt: new Date().toISOString(), attribution: input.attribution, ip: http.identity(req),
       };
       if (await orders.insert(fresh)) {
-        order = card ? fresh : await xpag.create(fresh, origin);
+        order = card ? fresh : await utmify.sync(await xpag.create(fresh, origin));
       } else {
         order = (await orders.read(id)).data;
       }

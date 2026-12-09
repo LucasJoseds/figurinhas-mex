@@ -3,7 +3,7 @@
     {
       "source": "/(checkout|gracias).html",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' https://js.stripe.com https://*.js.stripe.com https://connect.facebook.net; frame-src https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://*.stripe.com; connect-src 'self' https://api.stripe.com https://*.stripe.com https://*.facebook.com https://*.facebook.net; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; base-uri 'self'; form-action 'self'" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' https://js.stripe.com https://*.js.stripe.com https://connect.facebook.net https://cdn.utmify.com.br; frame-src https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://*.stripe.com; connect-src 'self' https://api.stripe.com https://*.stripe.com https://*.facebook.com https://*.facebook.net https://*.utmify.com.br; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; base-uri 'self'; form-action 'self'" },
         { "key": "Referrer-Policy", "value": "same-origin" },
         { "key": "X-Content-Type-Options", "value": "nosniff" }
       ]
