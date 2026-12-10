@@ -115,7 +115,17 @@ function deliveries(order) {
     const b = BUMPS[k];
     if (b) out.push({ key: k, name: b.name, url: process.env[b.deliveryEnv] || '' });
   }
-  return out.map(d => ({ ...d, url: /^https:\/\//.test(d.url) ? d.url : '' }));
+  // DELIVERY_URL: link único (página de entrega com tudo) usado quando o item não tem link próprio.
+  const fallback = process.env.DELIVERY_URL || '';
+  const valid = u => (/^https:\/\//.test(u) ? u : '');
+  const items = out.map(d => ({ ...d, url: valid(d.url) || valid(fallback) }));
+  // Itens que caem no mesmo link viram um botão só.
+  const seen = new Map();
+  for (const d of items) {
+    if (!d.url || !seen.has(d.url)) { seen.set(d.url || Symbol(), d); continue; }
+    seen.set(d.url, { ...seen.get(d.url), name: 'Acceso a tu compra' });
+  }
+  return [...seen.values()];
 }
 
 function publicCatalog() {

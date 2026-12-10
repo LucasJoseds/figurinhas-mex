@@ -201,3 +201,17 @@ test('API: recusa outra origem e ignora preço enviado pelo navegador', async ()
     assert.equal(again.res.body.order.id, b.res.body.order.id, 'mesma tentativa não cria outra cobrança');
   } finally { global.fetch = originalFetch; }
 });
+
+test('DELIVERY_URL único vira um botão só', () => {
+  const catalog = require('../server/catalog.cjs');
+  const keep = { ...process.env };
+  for (const k of Object.keys(process.env)) if (k.startsWith('DELIVERY_URL')) delete process.env[k];
+  process.env.DELIVERY_URL = 'https://entrega.example.com/acceso';
+  const d = catalog.deliveries({ plan: 'basico', bumps: ['filtros', 'videos'] });
+  assert.equal(d.length, 1); assert.equal(d[0].url, 'https://entrega.example.com/acceso'); assert.equal(d[0].name, 'Acceso a tu compra');
+  assert.equal(catalog.deliveries({ plan: 'basico', bumps: [] })[0].name, 'Plan Básico');
+  process.env.DELIVERY_URL_FILTROS = 'https://drive.example.com/filtros';
+  assert.equal(catalog.deliveries({ plan: 'basico', bumps: ['filtros'] }).length, 2);
+  for (const k of Object.keys(process.env)) if (k.startsWith('DELIVERY_URL')) delete process.env[k];
+  Object.assign(process.env, keep);
+});
