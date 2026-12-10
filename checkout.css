@@ -76,6 +76,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .ck-trust li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted)}
 .ck-trust svg{width:20px;height:20px;color:var(--ok);flex:none;margin-top:1px}
 .ck-trust b{display:block;color:var(--txt);font-size:13.5px}
+.ck-reviews{padding:22px}
 .ck-reviews .ck-h{margin-bottom:10px;padding-bottom:0;border-bottom:0;color:var(--txt)}
 .ck-reviews .ck-h svg{color:#f4a428;fill:#f4a428;stroke:none}
 .ck-rev-head{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
