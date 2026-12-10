@@ -76,11 +76,11 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .ck-trust li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted)}
 .ck-trust svg{width:20px;height:20px;color:var(--ok);flex:none;margin-top:1px}
 .ck-trust b{display:block;color:var(--txt);font-size:13.5px}
-.ck-reviews .ck-h{margin-bottom:4px;padding-bottom:0;border-bottom:0;color:#b9772e}
+.ck-reviews .ck-h{margin-bottom:10px;padding-bottom:0;border-bottom:0;color:var(--txt)}
 .ck-reviews .ck-h svg{color:#f4a428;fill:#f4a428;stroke:none}
-.ck-rev-head{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.ck-rev-sub{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);font-weight:600}
-.ck-rev-sub .ck-stars{font-size:12px;letter-spacing:.5px}
+.ck-rev-head{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.ck-rev-sub{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#8a6200;font-weight:700;background:#fff3c4;padding:6px 12px 6px 10px;border-radius:999px}
+.ck-rev-sub .ck-stars{font-size:11px;letter-spacing:1px;color:#e2960d}
 .ck-rev-list{list-style:none;display:grid;gap:12px;max-height:420px;overflow-y:auto;margin:0 -4px;padding:2px 4px}
 .ck-rev{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fdfbf9;transition:box-shadow .15s,border-color .15s}
 .ck-rev:hover{border-color:#e7d9cb;box-shadow:0 4px 14px -8px rgba(60,30,10,.18)}
