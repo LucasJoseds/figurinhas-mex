@@ -120,9 +120,10 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .ty-err:empty{display:none}
 @media (max-width:860px){
   .ck-grid{grid-template-columns:1fr;padding-top:16px}
-  .ck-side{position:static;order:-1}
-  .ck-trust{display:none}
-  .ck-reviews{display:none}
+  .ck-side{position:static;display:contents}
+  .ck-summary{order:-1}
+  .ck-trust{order:2;margin-top:16px}
+  .ck-reviews{order:3;margin-top:16px}
 }
 @media (max-width:560px){
   .ck-main{padding:20px 16px}
