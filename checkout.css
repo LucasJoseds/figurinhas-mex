@@ -76,6 +76,15 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .ck-trust li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted)}
 .ck-trust svg{width:20px;height:20px;color:var(--ok);flex:none;margin-top:1px}
 .ck-trust b{display:block;color:var(--txt);font-size:13.5px}
+.ck-reviews .ck-h{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.ck-rev-list{list-style:none;display:grid;gap:14px}
+.ck-rev{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fdfbf9}
+.ck-rev-top{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.ck-rev-av{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.ck-rev-top div{display:flex;flex-direction:column;gap:1px}
+.ck-rev-top b{font-size:13.5px}
+.ck-rev-top .ck-stars{font-size:12px}
+.ck-rev p{font-size:13.5px;color:var(--muted);margin:0}
 /* Página de obrigado */
 .ty{max-width:640px;margin:28px auto 60px;padding:30px}
 .ty-badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:#fff3c4;color:#6b5300;margin-bottom:14px}
@@ -101,6 +110,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   .ck-grid{grid-template-columns:1fr;padding-top:16px}
   .ck-side{position:static;order:-1}
   .ck-trust{display:none}
+  .ck-reviews{display:none}
 }
 @media (max-width:560px){
   .ck-main{padding:20px 16px}
