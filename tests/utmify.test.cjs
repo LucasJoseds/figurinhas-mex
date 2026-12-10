@@ -44,3 +44,21 @@ test('falha da UTMify não quebra o fluxo', async () => {
   assert.equal(out.status, 'paid');
   delete process.env.UTMIFY_API_TOKEN;
 });
+
+test('checkout abandonado: status e senha do painel', () => {
+  const leads = require('../server/leads.cjs');
+  assert.equal(leads.validId('ld_' + 'a'.repeat(32)), true);
+  assert.equal(leads.validId('ld_x'), false);
+  assert.equal(leads.statusOf({}), 'abandonou');
+  assert.equal(leads.statusOf({ orderId: 'x', method: 'SPEI', orderStatus: 'pending' }), 'gerou spei, nao pagou');
+  assert.equal(leads.statusOf({ orderId: 'x', method: 'CARD', orderStatus: 'creating' }), 'tentou cartao');
+  assert.equal(leads.statusOf({ orderId: 'x', method: 'OXXO', orderStatus: 'paid' }), 'comprou');
+  delete process.env.ADMIN_KEY;
+  const req = p => ({ headers: { authorization: 'Basic ' + Buffer.from('lucas:' + p).toString('base64') } });
+  assert.equal(leads.admin(req('qualquer')), false);
+  process.env.ADMIN_KEY = 'senha-forte-123';
+  assert.equal(leads.admin(req('senha-forte-123')), true);
+  assert.equal(leads.admin(req('errada')), false);
+  assert.equal(leads.admin({ headers: {} }), false);
+  delete process.env.ADMIN_KEY;
+});

@@ -28,6 +28,7 @@ module.exports = async (req, res) => {
       }
     }
     order = await require('../server/utmify.cjs').sync(order);
+    await require('../server/leads.cjs').track(order);
     if (order.status === 'paid' && !order.emailSentAt) order = await fulfill.send(order, http.origin(req) || '');
     return http.json(res, 200, { order: orders.view(order) });
   } catch {

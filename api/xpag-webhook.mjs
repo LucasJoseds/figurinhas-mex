@@ -2,6 +2,7 @@ import orders from '../server/orders.cjs';
 import xpag from '../server/xpag.cjs';
 import fulfill from '../server/fulfill.cjs';
 import utmify from '../server/utmify.cjs';
+import leads from '../server/leads.cjs';
 
 function json(status, body) { return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } }); }
 
@@ -28,6 +29,7 @@ export default {
       if (!xpag.matches(found.data, data)) return json(400, { error: 'payment_mismatch' });
       let order = sandboxLookup ? await xpag.reconcile(found.data) : await xpag.apply(found.data.id, data);
       order = await utmify.sync(order);
+      await leads.track(order);
       if (order?.status === 'paid') await fulfill.send(order, url.origin);
       return json(200, { received: true });
     } catch (error) {

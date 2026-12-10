@@ -65,6 +65,7 @@
     document.getElementById('total').textContent = money(c.total);
     if (card.elements) card.elements.update({ amount: c.total * 100 });
     syncSticky();
+    if (leadSent) queueLead(600);
   }
 
   function renderBumps() {
@@ -186,6 +187,36 @@
     }
   }
 
+  // ---------- checkout abandonado: salva nome + email assim que estiverem válidos ----------
+  const leadId = (() => {
+    try {
+      let v = sessionStorage.getItem('sp-lead');
+      if (!/^ld_[a-f0-9]{32}$/.test(v || '')) {
+        v = 'ld_' + [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+        sessionStorage.setItem('sp-lead', v);
+      }
+      return v;
+    } catch { return null; }
+  })();
+  let leadSent = '', leadTimer = null;
+  function sendLead() {
+    if (!leadId || !config) return;
+    const name = form.elements.name.value.trim().replace(/\s+/g, ' ');
+    const email = form.elements.email.value.trim();
+    if (name.length < 3 || !/^\S+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+    const body = { leadId, name, email, cart: { plan: planKey, bumps: cart().bumps }, environment, attribution: attribution() };
+    const sig = JSON.stringify(body);
+    if (sig === leadSent) return;
+    leadSent = sig;
+    fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: sig, keepalive: true }).catch(() => { leadSent = ''; });
+  }
+  function queueLead(delay = 1200) { clearTimeout(leadTimer); leadTimer = setTimeout(sendLead, delay); }
+  form.elements.name.addEventListener('input', () => queueLead());
+  form.elements.email.addEventListener('input', () => queueLead());
+  form.elements.name.addEventListener('blur', () => queueLead(0));
+  form.elements.email.addEventListener('blur', () => queueLead(0));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendLead(); });
+
   // ---------- validação ----------
   function fieldError(name, msg) {
     const label = form.elements[name].closest('.ck-field');
@@ -213,7 +244,7 @@
   };
 
   async function createOrder(person) {
-    const body = { ...person, cart: { plan: planKey, bumps: cart().bumps }, method: method(), attempt: attempt(), environment, attribution: attribution() };
+    const body = { ...person, cart: { plan: planKey, bumps: cart().bumps }, method: method(), attempt: attempt(), environment, attribution: attribution(), leadId };
     const r = await fetch('/api/create-order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const data = await r.json().catch(() => ({}));
     if (data.order && data.access) saveAccess(data.order, data.access);

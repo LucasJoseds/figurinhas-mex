@@ -4,6 +4,7 @@ const orders = require('../server/orders.cjs');
 const stripe = require('../server/stripe.cjs');
 const xpag = require('../server/xpag.cjs');
 const utmify = require('../server/utmify.cjs');
+const leads = require('../server/leads.cjs');
 
 const ERRORS = ['name', 'email', 'email_confirm', 'phone', 'invalid'];
 
@@ -19,7 +20,7 @@ module.exports = async (req, res) => {
     const person = http.customer(raw);
     const items = catalog.cart(raw.cart);
     if (!http.METHODS.includes(raw.method)) throw Error('invalid');
-    input = { ...person, cart: items, method: raw.method, attempt: http.attempt(raw.attempt), test: raw.environment === 'test', attribution: http.attribution(raw.attribution) };
+    input = { ...person, cart: items, method: raw.method, attempt: http.attempt(raw.attempt), test: raw.environment === 'test', attribution: http.attribution(raw.attribution), leadId: leads.validId(raw.leadId) ? raw.leadId : null };
   } catch (error) {
     return http.json(res, error.message === 'too_large' ? 413 : 400, { error: ERRORS.includes(error.message) ? error.message : 'invalid' });
   }
@@ -36,7 +37,7 @@ module.exports = async (req, res) => {
         id, name: input.name, email: input.email, phone: input.phone,
         plan: input.cart.plan, bumps: input.cart.bumps, lines: input.cart.lines, amount: input.cart.total,
         currency: 'MXN', method: input.method, test: input.test, status: 'creating',
-        createdAt: new Date().toISOString(), attribution: input.attribution, ip: http.identity(req),
+        createdAt: new Date().toISOString(), attribution: input.attribution, ip: http.identity(req), leadId: input.leadId,
       };
       if (await orders.insert(fresh)) {
         order = card ? fresh : await utmify.sync(await xpag.create(fresh, origin));
@@ -44,6 +45,7 @@ module.exports = async (req, res) => {
         order = (await orders.read(id)).data;
       }
     }
+    await leads.track(order);
     const access = orders.tokenFor(id);
     if (card && !['paid', 'refunded', 'disputed'].includes(order.status)) {
       try { order = await stripe.intent(order); }
