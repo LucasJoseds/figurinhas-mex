@@ -6,7 +6,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .ck-wrap{width:min(1080px,100% - 28px);margin-inline:auto}
 .ck-top{background:#1a1614;color:#fff}
 .ck-top-in{display:flex;justify-content:space-between;align-items:center;height:56px}
-.ck-brand{font-weight:800;font-size:18px;letter-spacing:-.02em}.ck-brand b{color:var(--accent2);font-weight:800}
+.ck-brand{font-weight:800;font-size:18px;letter-spacing:-.02em;color:#fff;text-decoration:none;cursor:pointer}.ck-brand b{color:var(--accent2);font-weight:800}
 .ck-secure{display:flex;align-items:center;gap:6px;font-size:13px;color:#d8cdc4}.ck-secure svg{width:16px;height:16px;color:var(--ok)}
 .ck-test{background:#fff3c4;color:#6b5300;text-align:center;font-size:14px;font-weight:600;padding:10px}
 .ck-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;padding:28px 0 60px}
