@@ -41,7 +41,7 @@
     const cat = config.catalog;
     const plan = cat.plans[planKey];
     const keys = cat.bumps.map(b => b.key);
-    const all = selectedBumps.has('todas') || keys.every(k => selectedBumps.has(k));
+    const all = !!cat.all && keys.length > 0 && (selectedBumps.has('todas') || keys.every(k => selectedBumps.has(k)));
     const lines = [{ name: plan.name, amount: plan.amount }];
     if (all) lines.push({ name: 'Todas las ofertas extra', amount: cat.all.amount });
     else cat.bumps.forEach(b => { if (selectedBumps.has(b.key)) lines.push({ name: b.name, amount: b.amount }); });
