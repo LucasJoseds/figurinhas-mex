@@ -71,6 +71,7 @@
   function renderBumps() {
     const wrap = document.getElementById('bumps');
     wrap.replaceChildren();
+    if (!config.catalog.bumps.length || !config.catalog.all) return;
     const items = [...config.catalog.bumps, { ...config.catalog.all, isAll: true }];
     const keys = config.catalog.bumps.map(b => b.key);
     const allOn = selectedBumps.has('todas') || keys.every(k => selectedBumps.has(k));
@@ -309,7 +310,7 @@
     .then(r => { if (!r.ok) throw Error(); return r.json(); })
     .then(value => {
       config = value;
-      document.getElementById('bumps-section').hidden = false;
+      document.getElementById('bumps-section').hidden = !config.catalog.bumps.length;
       renderBumps(); renderSummary(); trackInitiate();
       const first = ['CARD', 'SPEI', 'OXXO'].find(k => config.methods[k]);
       if (first) form.querySelector('input[value="' + first + '"]').checked = true;

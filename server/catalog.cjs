@@ -80,12 +80,15 @@ const ALL_BUMPS = {
   anchor: BUMP_KEYS.reduce((sum, k) => sum + BUMPS[k].amount, 0),
 };
 
+// Order bumps desligados por padrão (fase de teste). Para religar: ORDER_BUMPS=on na Vercel + redeploy.
+function bumpsEnabled() { return /^(on|1|true|sim)$/i.test(process.env.ORDER_BUMPS || ''); }
+
 // Recebe {plan, bumps:[...]} vindo do navegador e devolve o carrinho normalizado.
 function cart(input) {
   if (!input || typeof input !== 'object') throw Error('invalid');
   const plan = PLANS[input.plan];
   if (!plan) throw Error('invalid');
-  const raw = Array.isArray(input.bumps) ? input.bumps : [];
+  const raw = Array.isArray(input.bumps) && bumpsEnabled() ? input.bumps : [];
   if (raw.length > BUMP_KEYS.length + 1) throw Error('invalid');
   const chosen = new Set();
   for (const key of raw) {
@@ -132,9 +135,9 @@ function publicCatalog() {
   const strip = ({ deliveryEnv, ...rest }) => rest;
   return {
     plans: Object.fromEntries(Object.entries(PLANS).map(([k, v]) => [k, strip(v)])),
-    bumps: BUMP_KEYS.map(k => strip(BUMPS[k])),
-    all: ALL_BUMPS,
+    bumps: bumpsEnabled() ? BUMP_KEYS.map(k => strip(BUMPS[k])) : [],
+    all: bumpsEnabled() ? ALL_BUMPS : null,
   };
 }
 
-module.exports = { PLANS, BUMPS, BUMP_KEYS, ALL_BUMPS, cart, deliveries, publicCatalog };
+module.exports = { bumpsEnabled, PLANS, BUMPS, BUMP_KEYS, ALL_BUMPS, cart, deliveries, publicCatalog };

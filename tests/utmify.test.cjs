@@ -1,3 +1,4 @@
+process.env.ORDER_BUMPS = 'on';
 const test = require('node:test');
 const assert = require('node:assert');
 const utmify = require('../server/utmify.cjs');

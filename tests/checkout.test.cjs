@@ -1,4 +1,5 @@
 'use strict';
+process.env.ORDER_BUMPS = 'on';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const Module = require('node:module');
@@ -214,4 +215,15 @@ test('DELIVERY_URL único vira um botão só', () => {
   assert.equal(catalog.deliveries({ plan: 'basico', bumps: ['filtros'] }).length, 2);
   for (const k of Object.keys(process.env)) if (k.startsWith('DELIVERY_URL')) delete process.env[k];
   Object.assign(process.env, keep);
+});
+
+test('order bumps desligados: catálogo sem ofertas e carrinho ignora bumps', () => {
+  const catalog = require('../server/catalog.cjs');
+  process.env.ORDER_BUMPS = '';
+  assert.deepEqual(catalog.publicCatalog().bumps, []);
+  assert.equal(catalog.publicCatalog().all, null);
+  const c = catalog.cart({ plan: 'basico', bumps: ['filtros', 'todas'] });
+  assert.equal(c.total, 69); assert.deepEqual(c.bumps, []); assert.equal(c.lines.length, 1);
+  process.env.ORDER_BUMPS = 'on';
+  assert.equal(catalog.cart({ plan: 'basico', bumps: ['filtros'] }).total, 98);
 });
